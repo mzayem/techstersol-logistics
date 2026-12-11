@@ -53,8 +53,9 @@ export function DispatchMap({ values: v }: { values: Partial<FitFormValues> }) {
   const baseName = v.homeState ? stateName(v.homeState) : "";
   const caption = `BASE · ${baseName ? baseName.toUpperCase() : "—"}  ·  ${count} ${count === 1 ? "REGION" : "REGIONS"}`;
   const label = `Lane map. ${baseName ? `Base ${baseName}.` : "No base chosen."} ${count} ${count === 1 ? "region" : "regions"} selected.`;
-  const dots: React.ReactNode[] = [];
-  for (let i = 0; i < US_DOTS.length; i += 2) dots.push(<circle key={i} cx={US_DOTS[i]} cy={US_DOTS[i + 1]} r={1.5} />);
+  let dotPath = "";
+  for (let i = 0; i < US_DOTS.length; i += 2) dotPath += `M${US_DOTS[i]} ${US_DOTS[i + 1]}h0`;
+  const dots = <path d={dotPath} strokeWidth={3} strokeLinecap="round" fill="none" />;
 
   return (
     <div className="fit-map">
@@ -167,14 +168,14 @@ export function DispatchTicket({
     <div className="fit-ticket !p-0">
       <div className="flex items-center justify-between bg-navy px-5 py-3.5 text-paper">
         <Logo variant="full" tone="color-ondark" className="h-6 w-auto" />
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber">
+        <span className="font-mono text-xs uppercase tracking-[0.2em] text-amber">
           {headerRight ?? `Step ${String(step ?? 1).padStart(2, "0")} / 07`}
         </span>
       </div>
       <div className="h-1 bg-gradient-to-r from-amber via-amber/60 to-transparent" aria-hidden />
 
       <div className="px-5 pb-1 pt-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-mute">Carrier profile</p>
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-ink-mute">Carrier profile</p>
         <div className="mt-3 flex items-center gap-4">
           <DriverAvatar className="size-14 shrink-0 rounded-full ring-2 ring-amber/70 ring-offset-2 ring-offset-paper" />
           <div className="min-w-0">
@@ -186,16 +187,16 @@ export function DispatchTicket({
         </div>
 
         <div className="mt-4">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-ink-mute">Equipment</p>
+          <p className="font-mono text-xs uppercase tracking-wider text-ink-mute">Equipment</p>
           <ul className="mt-2 flex min-h-7 flex-wrap gap-1.5">
             {eq.length ? (
               eq.map((e) => (
-                <li key={e} className="fit-fill bg-navy px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-paper">
+                <li key={e} className="fit-fill bg-navy px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-paper">
                   {e}
                 </li>
               ))
             ) : (
-              <li className="border border-dashed border-ink/25 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-mute">Pick your rig</li>
+              <li className="border border-dashed border-ink/25 px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-ink-mute">Pick your rig</li>
             )}
           </ul>
         </div>
@@ -203,20 +204,20 @@ export function DispatchTicket({
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-dashed border-ink/25 pt-4">
           {details.map(([k, v]) => (
             <div key={k} className="min-w-0">
-              <dt className="font-mono text-[10px] uppercase tracking-wider text-ink-mute">{k}</dt>
+              <dt className="font-mono text-xs uppercase tracking-wider text-ink-mute">{k}</dt>
               <dd key={v} className={`mt-0.5 break-words text-sm ${v && v !== EMPTY ? "fit-fill font-semibold text-ink" : "text-ink-mute"}`}>{v || EMPTY}</dd>
             </div>
           ))}
         </dl>
         <div className="mt-3 min-w-0">
-          <dt className="font-mono text-[10px] uppercase tracking-wider text-ink-mute">Lanes</dt>
+          <dt className="font-mono text-xs uppercase tracking-wider text-ink-mute">Lanes</dt>
           <dd key={byKey.lanes} className={`mt-0.5 text-sm ${byKey.lanes !== EMPTY ? "fit-fill font-semibold text-ink" : "text-ink-mute"}`}>{byKey.lanes}</dd>
         </div>
       </div>
 
       <div className="fit-stub mx-5 mb-4" aria-hidden>
         <Barcode seed={seed} />
-        <div className="mt-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-ink-mute">
+        <div className="mt-2 flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-ink-mute">
           <span>{id}</span>
           <span>Techstersol Logistics</span>
         </div>
