@@ -209,10 +209,10 @@ export function DispatchTicket({
             </div>
           ))}
         </dl>
-        <div className="mt-3 min-w-0">
+        <dl className="mt-3 min-w-0">
           <dt className="font-mono text-xs uppercase tracking-wider text-ink-mute">Lanes</dt>
           <dd key={byKey.lanes} className={`mt-0.5 text-sm ${byKey.lanes !== EMPTY ? "fit-fill font-semibold text-ink" : "text-ink-mute"}`}>{byKey.lanes}</dd>
-        </div>
+        </dl>
       </div>
 
       <div className="fit-stub mx-5 mb-4" aria-hidden>
