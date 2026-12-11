@@ -1,7 +1,6 @@
-
 # Truck dispatch website — requirements and preferences
 
-Dec 12, 2026 · @Gino Genova
+Dec 12, 2026 · @Muhammad zayem
 
 ## Overview
 
@@ -90,7 +89,7 @@ The site has 14 public pages plus an admin area, matching the reference
 site's routes.
 
 | Route                | Page                | Purpose                                        |
-|----------------------|---------------------|------------------------------------------------|
+| -------------------- | ------------------- | ---------------------------------------------- |
 | /                    | Home                | Full pitch and the Dispatch Fit form embedded  |
 | /services            | All services        | Overview of the 6 equipment types              |
 | /services/dry-van    | Dry Van             | Equipment detail page                          |
@@ -141,7 +140,6 @@ The homepage runs 9 sections in this order, each with a numbered label
 below say what each must contain.
 
 1.  **Hero**
-
     - Mile-marker label, eyebrow line ("Truck dispatch for
       owner-operators & fleets"), a 3-line headline, 1–2 sentences of
       supporting text.
@@ -153,7 +151,6 @@ below say what each must contain.
       Paperwork handled.
 
 2.  **01 · Who we are**
-
     - Heading plus two short paragraphs: the pain points (fuel, low-ball
       rates, deadhead miles, paperwork), then our carrier-first promise
       that the driver has the final say on every load.
@@ -166,13 +163,11 @@ below say what each must contain.
       confirmations, invoices, BOLs).
 
 3.  **02 · Services**
-
     - Heading and intro line, then 6 equipment cards. Each card: number,
       name, spec line, one-sentence description, link to its detail page
       (data in the Equipment section).
 
 4.  **03 · Spec sheet**
-
     - Interactive tabs, one per equipment type. Each tab shows: title,
       description, payload, capacity, typical freight, common corridors,
       insurance brokers ask for.
@@ -184,7 +179,6 @@ below say what each must contain.
       trailer and broker.
 
 5.  **04 · How it works**
-
     - Four steps: submit carrier packet → review the dispatch agreement
       → strategy and lane call with your dispatcher (weekly gross
       target, states, home time, equipment) → hit the road.
@@ -196,7 +190,6 @@ below say what each must contain.
     - Buttons: "Start with Dispatch Fit" and "Contact us".
 
 6.  **05 · Why us**
-
     - Six benefit cards: No forced dispatch, Rate negotiation, A
       dedicated dispatcher, Paperwork handled, Factoring and fast-pay
       support, Detention / layover / TONU recovery.
@@ -206,17 +199,14 @@ below say what each must contain.
       TONU, load approval (the driver still decides in both columns).
 
 7.  **06 · Dispatch Fit**
-
     - Short intro, then the full 7-step form embedded (same component as
       /dispatch-fit).
 
 8.  **07 · FAQ preview**
-
     - Five questions as an accordion and an "All questions" link to
       /faq.
 
 9.  **Final call to action**
-
     - "Next exit" label, heading, one line of text, "Start with Dispatch
       Fit" button, phone and email.
 
@@ -228,7 +218,7 @@ this data in one file (for example lib/equipment.ts) so every place
 reads the same values.
 
 | Equipment           | Slug       | Spec line                          | Payload / weight     | Capacity, deck or temp                           | Typical freight                                                 | Corridors / range                                       | Insurance brokers ask for                 |
-|---------------------|------------|------------------------------------|----------------------|--------------------------------------------------|-----------------------------------------------------------------|---------------------------------------------------------|-------------------------------------------|
+| ------------------- | ---------- | ---------------------------------- | -------------------- | ------------------------------------------------ | --------------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------- |
 | Dry Van             | dry-van    | 53′ enclosed dry van               | Up to ~45,000 lbs    | Up to 26 pallets, ~3,800 cu ft                   | Retail goods, packaged electronics, dry food, apparel, paper    | Midwest ↔ Southeast, Texas Triangle, I-95               | \$1M auto liability + \$100K cargo        |
 | Reefer              | reefer     | 53′ temperature-controlled reefer  | Up to ~43,500 lbs    | Typically −20°F to 75°F                          | Produce, beef, poultry, frozen goods, pharma                    | CA Central Valley → Midwest/East, FL → Northeast, Texas | \$100K+ cargo with reefer breakdown cover |
 | Flatbed & Step Deck | flatbed    | 48′ / 53′ flatbed & step deck      | Up to ~48,000 lbs    | Open deck; step deck takes freight up to ~10′ 2″ | Steel, lumber, machinery, HVAC units, concrete pipe             | Rust Belt, Gulf Coast industrial, Pacific NW timber     | \$100K–\$250K cargo                       |
@@ -287,7 +277,7 @@ and embedded on the homepage. Fields and options must match this table
 exactly.
 
 | Step            | Field                    | Type                                | Required        | Options                                                                                                                                                                                                                                          |
-|-----------------|--------------------------|-------------------------------------|-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| --------------- | ------------------------ | ----------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 1 Equipment     | What do you run?         | Multi-select cards                  | Yes, at least 1 | Dry Van (53′ enclosed dry van) · Reefer (53′ temperature-controlled reefer) · Flatbed & Step Deck (48′ / 53′) · Power Only (tractor only, bobtail) · Box Truck (26′ straight truck, CDL or non-CDL) · Hotshot (Class 3–5 dually + 40′ gooseneck) |
 | 2 Operation     | Owner-operator or fleet? | Single choice                       | Yes             | Owner-operator (one truck, own authority) · Fleet (2+ trucks under your authority)                                                                                                                                                               |
 | 2 Operation     | How many trucks?         | Single choice, shown only for Fleet | Yes if Fleet    | 2–5 · 6–15 · 16+                                                                                                                                                                                                                                 |
@@ -362,7 +352,7 @@ and a 9-field message form.
     /privacy-policy.
 
 | Field                    | Type            | Required | Options                                                                   |
-|--------------------------|-----------------|----------|---------------------------------------------------------------------------|
+| ------------------------ | --------------- | -------- | ------------------------------------------------------------------------- |
 | Your name                | Text            | Yes      | —                                                                         |
 | Company                  | Text            | No       | —                                                                         |
 | Email                    | Email           | Yes      | —                                                                         |
@@ -389,7 +379,7 @@ Answers are written in the Website copy tab. Store FAQs as data so the
 homepage preview and the Dispatch Fit mini-FAQ pull from the same list.
 
 | Group              | Question                                              | Also shown on      |
-|--------------------|-------------------------------------------------------|--------------------|
+| ------------------ | ----------------------------------------------------- | ------------------ |
 | Getting started    | What documents do I need to get started?              | Home, Dispatch Fit |
 | Getting started    | Do you work with new MC authorities (under 90 days)?  | Home, Dispatch Fit |
 | Getting started    | Do you work with owner-operators and fleets?          | —                  |
@@ -456,7 +446,7 @@ lost if an email fails.
 ## Tech stack and non-functional requirements
 
 | Area          | Choice                                                                                                  |
-|---------------|---------------------------------------------------------------------------------------------------------|
+| ------------- | ------------------------------------------------------------------------------------------------------- |
 | Framework     | Next.js (App Router) with TypeScript                                                                    |
 | Styling       | Tailwind CSS                                                                                            |
 | 3D and motion | Three.js via React Three Fiber, GSAP with ScrollTrigger, Lenis smooth scroll, Motion for UI transitions |
@@ -489,24 +479,24 @@ lost if an email fails.
 - [ ] Phone, email, mailing address, MC number and USDOT number
 
 - [ ] Dispatch fee: the percentage, and whether to show it on the site
-  or only in the agreement
+      or only in the agreement
 
 - [ ] Confirm all 6 equipment types are offered, and all 5 regions
 
 - [ ] Who receives lead emails, and whether leads should also go to a
-  CRM
+      CRM
 
 - [ ] Buy Milemark as the base, or build fresh in the same style
 
 - [ ] Real photos of trucks or the team, if any (otherwise licensed
-  stock)
+      stock)
 
 - [ ] Approve the step 7 review screen and the consent wording
 
 - [ ] Lawyer review of the privacy policy and SMS consent
 
 - [ ] Fact-check the region descriptions on the About page with someone
-  who knows the lanes
+      who knows the lanes
 
 # Website copy
 
@@ -683,7 +673,7 @@ company, and we never handle your freight money.
 **Table title:** Dispatching alone vs. with \[Company\]
 
 |                      | Dispatching alone                                 | With \[Company\]                                                      |
-|----------------------|---------------------------------------------------|-----------------------------------------------------------------------|
+| -------------------- | ------------------------------------------------- | --------------------------------------------------------------------- |
 | Finding loads        | You search boards and make calls between stops.   | Your dispatcher searches and sends options that fit.                  |
 | Rates                | You take what is posted or negotiate on your own. | We counter, using lane trends, broker reputation and freight urgency. |
 | Broker setup packets | You fill out each one yourself.                   | We handle the setup packets and COI requests.                         |
@@ -781,7 +771,7 @@ Every carrier gets the full desk.
 **Table title:** Dispatching alone vs. with \[Company\]
 
 |                      | Dispatching alone                                 | With \[Company\]                                                      |
-|----------------------|---------------------------------------------------|-----------------------------------------------------------------------|
+| -------------------- | ------------------------------------------------- | --------------------------------------------------------------------- |
 | Finding loads        | You search boards and make calls between stops.   | Your dispatcher searches and sends options that fit.                  |
 | Rates                | You take what is posted or negotiate on your own. | We counter, using lane trends, broker reputation and freight urgency. |
 | Broker setup packets | You fill out each one yourself.                   | We handle the setup packets and COI requests.                         |
@@ -835,8 +825,7 @@ layover and TONU.** We pursue what brokers owe you.
 
 ## Where we dispatch
 
-**Heading:** Where we dispatch **Intro:** We dispatch across the lower
-48. These are the regions our carriers run most, and the freight that
+**Heading:** Where we dispatch **Intro:** We dispatch across the lower 48. These are the regions our carriers run most, and the freight that
 moves through them.
 
 **Midwest Corridor** Manufacturing, agriculture and distribution freight
@@ -926,14 +915,14 @@ without forcing a load on you.
 ### Spec sheet · 53′ enclosed dry van
 
 | Label            | Detail                                                                |
-|------------------|-----------------------------------------------------------------------|
+| ---------------- | --------------------------------------------------------------------- |
 | Payload          | Up to about 45,000 lbs                                                |
 | Capacity         | Up to 26 standard pallets, about 3,800 cu ft                          |
 | Typical freight  | Retail goods, packaged electronics, dry food, apparel, paper products |
 | Common corridors | Midwest ↔ Southeast, Texas Triangle, I-95 Eastern Seaboard            |
 | Insurance        | Brokers commonly ask for \$1M auto liability + \$100K cargo           |
 
-*Figures are industry-typical and vary by truck, trailer and broker.*
+_Figures are industry-typical and vary by truck, trailer and broker._
 
 ### Other equipment
 
@@ -987,14 +976,14 @@ focused on the road.
 ### Spec sheet · 53′ temperature-controlled reefer
 
 | Label             | Detail                                                                                |
-|-------------------|---------------------------------------------------------------------------------------|
+| ----------------- | ------------------------------------------------------------------------------------- |
 | Payload           | Up to about 43,500 lbs                                                                |
 | Temperature range | Typically −20°F to 75°F                                                               |
 | Typical freight   | Fresh fruit and vegetables, beef, poultry, frozen goods, pharmaceuticals              |
 | Common corridors  | California Central Valley → Midwest & East Coast, Florida → Northeast, Texas corridor |
 | Insurance         | \$100K+ cargo with reefer breakdown coverage                                          |
 
-*Figures are industry-typical and vary by truck, trailer and broker.*
+_Figures are industry-typical and vary by truck, trailer and broker._
 
 ### Other equipment
 
@@ -1048,14 +1037,14 @@ then you decide.
 ### Spec sheet · 48′ / 53′ flatbed & step deck
 
 | Label            | Detail                                                                         |
-|------------------|--------------------------------------------------------------------------------|
+| ---------------- | ------------------------------------------------------------------------------ |
 | Payload          | Up to about 48,000 lbs                                                         |
 | Deck             | Open deck, side-loadable. Step deck carries taller freight, up to about 10′ 2″ |
 | Typical freight  | Structural steel, lumber, machinery, HVAC units, concrete pipe                 |
 | Common corridors | Rust Belt, Gulf Coast industrial, Pacific Northwest timber routes              |
 | Insurance        | \$100K–\$250K cargo, depending on freight value                                |
 
-*Figures are industry-typical and vary by truck, trailer and broker.*
+_Figures are industry-typical and vary by truck, trailer and broker._
 
 ### Other equipment
 
@@ -1109,14 +1098,14 @@ without delay.
 ### Spec sheet · Tractor only (bobtail)
 
 | Label            | Detail                                                                   |
-|------------------|--------------------------------------------------------------------------|
+| ---------------- | ------------------------------------------------------------------------ |
 | Gross weight     | Up to 80,000 lbs GVW, depending on the trailer                           |
 | Trailers pulled  | 53′ dry vans, reefers, containers and specialty chassis                  |
 | Typical freight  | Pre-loaded trailers, port intermodal drayage, disaster-response trailers |
 | Common corridors | Regional hub-to-hub, dedicated distribution centers                      |
 | Insurance        | Trailer interchange coverage plus \$1M auto liability                    |
 
-*Figures are industry-typical and vary by truck, trailer and broker.*
+_Figures are industry-typical and vary by truck, trailer and broker._
 
 ### Other equipment
 
@@ -1170,14 +1159,14 @@ your schedule.
 ### Spec sheet · 26′ straight truck, CDL or non-CDL
 
 | Label           | Detail                                                         |
-|-----------------|----------------------------------------------------------------|
+| --------------- | -------------------------------------------------------------- |
 | Payload         | About 10,000–12,000 lbs                                        |
 | Capacity        | About 1,700 cu ft, typically 12 standard pallets               |
 | Typical freight | Final-mile commercial, furniture, medical supplies, auto parts |
 | Typical range   | Regional runs, commonly 300–600 miles                          |
 | Insurance       | Commonly \$1M auto liability + \$100K cargo                    |
 
-*Figures are industry-typical and vary by truck, trailer and broker.*
+_Figures are industry-typical and vary by truck, trailer and broker._
 
 ### Other equipment
 
@@ -1230,14 +1219,14 @@ we know the oilfield lanes where hotshot demand runs steady.
 ### Spec sheet · Class 3–5 dually + 40′ gooseneck
 
 | Label            | Detail                                                               |
-|------------------|----------------------------------------------------------------------|
+| ---------------- | -------------------------------------------------------------------- |
 | Payload          | About 16,500–20,000 lbs                                              |
 | Deck             | 40′ gooseneck with dovetail and ramps                                |
 | Typical freight  | Oilfield pipe, compact tractors, construction components, rush cargo |
 | Common corridors | Permian Basin (TX/NM), Bakken (ND), Midwest manufacturing hubs       |
 | Insurance        | Per broker requirements. Ask us what your loads need                 |
 
-*Figures are industry-typical and vary by truck, trailer and broker.*
+_Figures are industry-typical and vary by truck, trailer and broker._
 
 ### Other equipment
 
@@ -1366,7 +1355,6 @@ every load.
   one.
 
 - **Options (multi-select):**
-
   - Dry Van — 53′ enclosed dry van
 
   - Reefer — 53′ temperature-controlled reefer
@@ -1394,21 +1382,17 @@ every load.
   fleet.
 
 - **Options (single-select):**
-
   - Owner-operator — one truck, your own authority
 
   - Fleet — two or more trucks under your authority
 
 - **If Fleet, label:** How many trucks?
-
   - 2–5 / 6–15 / 16+
 
 - **Label (optional):** Authority status
-
   - Active MC, 90+ days / New MC, under 90 days / Authority in progress
 
 - **Errors:**
-
   - Choose owner-operator or fleet to continue.
 
   - Tell us how many trucks you run.
@@ -1422,18 +1406,15 @@ every load.
 - **Helper:** Your home base sets where we look for pickups.
 
 - **Fields:**
-
   - State (select, 48 contiguous states)
 
   - City (optional)
 
   - How far will you deadhead to a pickup?
-
     - Up to 50 mi / Up to 100 mi / Up to 150 mi / Up to 250 mi /
       Flexible
 
 - **Errors:**
-
   - Select your home state.
 
   - Choose how far you will deadhead.
@@ -1447,7 +1428,6 @@ every load.
 - **Helper:** Pick your regions. The lane map builds as you choose.
 
 - **Regions (multi-select):**
-
   - Midwest Corridor
 
   - Texas & Gulf South
@@ -1463,7 +1443,6 @@ every load.
 - **Type of runs (optional):** Local / Regional / Over the road
 
 - **Specific lanes (optional text):**
-
   - Placeholder: e.g. Dallas, TX to Atlanta, GA and back
 
 - **Error:** Pick at least one region to continue.
@@ -1478,12 +1457,10 @@ every load.
   fit.
 
 - **Home time (single-select):**
-
   - Home daily / Home on weekends / Out about a week / Out 2+ weeks /
     Flexible
 
 - **Dispatch preferences (optional, multi-select):**
-
   - Prefer drop & hook
 
   - No-touch freight only
@@ -1497,7 +1474,6 @@ every load.
   - Hazmat endorsed
 
 - **Anything else your dispatcher should know? (optional textarea):**
-
   - Placeholder: e.g. No NYC deliveries. Need to be home Thursday
     nights. Reefer pre-cool is fine.
 
@@ -1513,7 +1489,6 @@ every load.
   for marketing.
 
 - **Fields:**
-
   - Your name
 
   - Company (optional)
@@ -1530,7 +1505,6 @@ every load.
     Anytime
 
 - **Errors:**
-
   - Name: Enter your name.
 
   - Phone: Enter a valid US phone number, like (555) 123-4567.
@@ -1549,7 +1523,6 @@ every load.
   before you send.
 
 - **Summary labels (each with an “Edit” link back to its step):**
-
   - Equipment — Edit
 
   - Operation — Edit
@@ -1706,7 +1679,6 @@ under 90 days” in step 2.
 - **Heading:** Send us a message
 
 - **Fields:**
-
   - Your name
 
   - Company (optional)
@@ -1738,7 +1710,6 @@ under 90 days” in step 2.
   us at \[Phone\] or \[Email\].
 
 - **Validation:**
-
   - Name: Enter your name.
 
   - Email: Enter a valid email address, like name@example.com.

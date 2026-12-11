@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { z } from "zod";
+import siteData from "@/data/site.json";
 
 export const settingsSchema = z.object({
   companyName: z.string().min(1),
@@ -22,27 +23,7 @@ export const settingsSchema = z.object({
 
 export type Settings = z.infer<typeof settingsSchema>;
 
-const SEED: Settings = {
-  companyName: "Techstersol Logistics",
-  parentName: "Techstersol",
-  tagline: "Truck dispatch for owner-operators and small fleets",
-  email: "info@logistics.techstersol.com",
-  notificationRecipients: [
-    "logistics@techstersol.com",
-    "info@logistics.techstersol.com",
-  ],
-  phone: "+1 (555) 010-0199",
-  phoneIsPlaceholder: true,
-  languages: ["en", "pa", "hi", "ur"],
-  hours: "Mon-Fri, 8am-6pm CT (placeholder)",
-  mcNumber: "",
-  usdotNumber: "",
-  address: "",
-  feeMode: "hidden",
-  feeValue: "",
-  showLaneRates: true,
-  siteUrl: "https://logistics.techstersol.com",
-};
+const SEED = siteData as Settings;
 
 /**
  * Single read path for business settings. Phase 5 swaps the body for a DB
