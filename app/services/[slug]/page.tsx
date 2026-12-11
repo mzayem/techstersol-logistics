@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { PageHero, Section, SectionHeading, CtaBand, Button } from "@/components/ui";
 import { EquipmentCard } from "@/components/services/EquipmentCard";
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: e.seoTitle,
     description: e.metaDescription(s.phone),
     alternates: { canonical: `/services/${e.slug}` },
+    ...social(e.seoTitle, e.metaDescription(s.phone), `/services/${e.slug}`),
   };
 }
 
@@ -31,8 +33,30 @@ export default async function EquipmentPage({ params }: Props) {
   const { slug } = await params;
   const e = getEquipment(slug);
   if (!e) notFound();
+  const st = await getSettings();
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: `${e.name} dispatch`,
+      serviceType: "Truck dispatch",
+      description: e.tagline,
+      areaServed: "US",
+      provider: { "@type": "Organization", name: st.companyName, url: st.siteUrl },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: st.siteUrl },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${st.siteUrl}/services` },
+        { "@type": "ListItem", position: 3, name: e.name, item: `${st.siteUrl}/services/${e.slug}` },
+      ],
+    },
+  ];
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\u003c") }} />
       <PageHero
         label={e.specLine}
         title={`${e.name} Dispatch`}
