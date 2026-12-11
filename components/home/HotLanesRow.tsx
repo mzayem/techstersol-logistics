@@ -5,8 +5,8 @@ import { FlapText } from "./HotLanesFlap";
 import { StatusChip, statusLabel } from "./HotLanesStatusChip";
 import type { LaneView } from "./HotLanesBoard";
 
-export const rowCols = (rates: boolean) =>
-  `grid-cols-[minmax(0,1.6fr)_1.25rem_minmax(0,1.6fr)_minmax(0,1fr)_3.5rem_minmax(0,0.9fr)${rates ? "_4rem" : ""}]`;
+export const rowCols = () =>
+  "flap-grid ";
 
 export function BackFace({ lane, onClose }: { lane: LaneView; onClose: () => void }) {
   return (
@@ -35,19 +35,16 @@ export function LaneRow({
   return (
     <div role="rowgroup" className="hairline-b">
       <div className="flip-row" data-flipped={open}>
-        <div role="row" className={`flip-face relative grid items-center gap-x-3 px-4 py-3 ${rowCols(rates)}`} {...(open ? { inert: true } : {})}>
-          <div role="cell"><FlapText text={lane.origin.toUpperCase()} run={run} delay={d} /></div>
+        <div role="row" className={`flip-face relative grid items-center gap-x-3 px-4 py-2.5 ${rowCols()}`} {...(open ? { inert: true } : {})}>
+          <div role="cell"><FlapText text={lane.origin.replace(",", "").toUpperCase()} run={run} delay={d} slots={13} /></div>
           <div role="cell" aria-hidden className="text-center text-amber">→</div>
-          <div role="cell"><FlapText text={lane.destination.toUpperCase()} run={run} delay={d + 40} /></div>
-          <div role="cell"><FlapText text={lane.equipmentShort} run={run} delay={d + 80} /></div>
-          <div role="cell"><FlapText text={lane.pickupDay} run={run} delay={d + 120} /></div>
-          <div role="cell" className="flex flex-col items-start gap-1">
-            <FlapText text={statusLabel[lane.status].toUpperCase()} run={run} delay={d + 160} amber={lane.status !== "booked"} />
-            <span className="sr-only">Status</span>
+          <div role="cell"><FlapText text={lane.destination.replace(",", "").toUpperCase()} run={run} delay={d + 40} slots={14} /></div>
+          <div role="cell"><FlapText text={lane.equipmentShort} run={run} delay={d + 80} slots={10} /></div>
+          <div role="cell"><FlapText text={lane.ratePerMile ?? ""} run={run} delay={d + 120} amber slots={6} /></div>
+          <div role="cell"><FlapText text={lane.pickupDay} run={run} delay={d + 160} slots={3} /></div>
+          <div role="cell">
+            <FlapText text={statusLabel[lane.status].toUpperCase()} run={run} delay={d + 200} amber={lane.status !== "booked"} slots={7} />
           </div>
-          {rates && (
-            <div role="cell"><FlapText text={lane.ratePerMile ?? ""} run={run} delay={d + 200} amber /></div>
-          )}
           <button
             type="button"
             aria-expanded={open}

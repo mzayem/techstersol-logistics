@@ -42,33 +42,38 @@ export function FlapText({
   run,
   delay = 0,
   amber = false,
+  slots = 0,
 }: {
   text: string;
   run: boolean;
   delay?: number;
   amber?: boolean;
+  /** Fixed number of tiles; unused ones render as blank dim tiles, like a real board. */
+  slots?: number;
 }) {
   const { chars, tick } = useFlapText(text, run, delay);
   return (
     <>
       <span className="sr-only">{text}</span>
       <span aria-hidden className="flex flex-nowrap gap-[2px]">
-        {chars.map((c, i) =>
-          c === " " ? (
-            <span key={i} className="block w-[0.45em]" style={{ fontSize: "var(--tw-font)" }} />
+        {Array.from({ length: Math.max(slots, chars.length) }, (_, i) => {
+          const c = chars[i];
+          return !c || c === " " ? (
+            <span key={i} className="flap-tile" />
           ) : (
             <span key={i} className={`flap-tile ${amber ? "text-amber" : "text-paper"}`}>
               <span key={`${c}${tick}`} className={tick ? "flap-in" : undefined}>{c}</span>
             </span>
-          ),
-        )}
+          );
+        })}
       </span>
     </>
   );
 }
 
 export const flapStyles = `
-.flap-board{--tw:clamp(0.62rem,1.45vw,1.05rem);--tw-font:calc(var(--tw)*1.05)}
+.flap-board{container-type:inline-size;--tw:clamp(.7rem,5.2cqw,1.05rem);--tw-font:calc(var(--tw)*.95)}
+@container (min-width:64rem){.flap-board .flap-grid{--tw:min(1.15rem,calc((100cqw - 7.6rem)/53 - 2px));grid-template-columns:repeat(1,calc((var(--tw) + 2px)*13)) 1rem calc((var(--tw) + 2px)*14) calc((var(--tw) + 2px)*10) calc((var(--tw) + 2px)*6) calc((var(--tw) + 2px)*3) calc((var(--tw) + 2px)*7)}}
 .flap-tile{display:flex;align-items:center;justify-content:center;width:var(--tw);height:calc(var(--tw)*1.65);font:700 var(--tw-font)/1 var(--font-mono);background:linear-gradient(to bottom,#161b22 calc(50% - .5px),#05070a calc(50% - .5px),#05070a calc(50% + .5px),#10151b calc(50% + .5px));border-radius:2px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.05)}
 .flap-in{display:block;transform-origin:50% 50%;animation:flap-in .07s ease-out}
 @keyframes flap-in{from{transform:rotateX(-80deg);opacity:.4}to{transform:rotateX(0);opacity:1}}
