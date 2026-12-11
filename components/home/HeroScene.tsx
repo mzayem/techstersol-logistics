@@ -1,20 +1,76 @@
+"use client";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import { useTheme } from "next-themes";
+import { HeroFallback } from "./hero/HeroFallback";
+import { ScrollOverlays, StaticCaptions } from "./hero/Overlays";
+import { useHeroMode } from "./hero/useHeroMode";
+import type { Progress } from "./hero/timeline";
+
+const HeroCanvas = dynamic(() => import("./hero/HeroCanvas"), { ssr: false });
+
 /**
- * PHASE 3 SLOT: replace this static poster with the pinned R3F scene
- * (Load. Negotiate. Roll.). Keep the same outer element and aria-hidden.
+ * Pinned, scroll-driven "Load. Negotiate. Roll." stage.
+ * Desktop with WebGL: lazy R3F scene scrubbed by GSAP ScrollTrigger.
+ * Otherwise (reduced motion, < 768px, no WebGL): animated SVG/CSS truck.
  */
 export function HeroScene() {
+  const mode = useHeroMode();
+  const { resolvedTheme } = useTheme();
+  const day = resolvedTheme !== "dark";
+  const track = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [progress] = useState<Progress>(() => ({ current: 0 }));
+  const [near, setNear] = useState(false);
+  const [active, setActive] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (mode !== "full" || !track.current) return;
+    const el = track.current;
+    const a = new IntersectionObserver(([e]) => { if (e.isIntersecting) setNear(true); }, { rootMargin: "900px 0px" });
+    const b = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: "120px 0px" });
+    a.observe(el);
+    b.observe(el);
+    return () => { a.disconnect(); b.disconnect(); };
+  }, [mode]);
+
+  useEffect(() => {
+    if (mode !== "full") return;
+    let cleanup = () => {};
+    let cancelled = false;
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+      if (cancelled || !track.current || !stage.current) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const proxy = { v: 0 };
+      const tween = gsap.to(proxy, {
+        v: 1,
+        ease: "none",
+        onUpdate: () => { progress.current = proxy.v; },
+        scrollTrigger: { trigger: track.current, start: () => `top ${parseFloat(getComputedStyle(stage.current!).top) || 0}px`, end: "bottom bottom", scrub: 0.5 },
+      });
+      cleanup = () => { tween.scrollTrigger?.kill(); tween.kill(); };
+    });
+    return () => { cancelled = true; cleanup(); progress.current = 0; };
+  }, [mode, progress]);
+
+  const trackCls =
+    mode === "full" ? "h-[420vh]" : mode === "static" ? "" : "md:h-[420vh] motion-reduce:md:h-auto";
+  const showCanvas = mode === "full" && near;
+
   return (
-    <div aria-hidden className="hairline relative mx-auto aspect-[16/9] w-full max-w-3xl overflow-hidden bg-navy-2">
-      <svg viewBox="0 0 640 360" className="size-full" fill="none" stroke="currentColor">
-        <g className="text-paper/30" strokeWidth="1.5">
-          <rect x="90" y="150" width="300" height="100" />
-          <rect x="396" y="180" width="70" height="70" />
-          <circle cx="150" cy="262" r="16" /><circle cx="200" cy="262" r="16" />
-          <circle cx="340" cy="262" r="16" /><circle cx="430" cy="262" r="16" />
-        </g>
-        <path d="M0 280H640" className="text-amber/60" strokeWidth="2" strokeDasharray="14 12" />
-      </svg>
-      <span className="mile-label absolute bottom-3 left-4">Mile 001</span>
+    <div ref={track} className={`relative ${trackCls}`}>
+      <div ref={stage} className="keep-dark sticky top-[var(--header-h,4rem)] h-[calc(100svh-var(--header-h,4rem))] min-h-[560px] overflow-hidden bg-charcoal text-paper">
+        <div aria-hidden className="absolute inset-0">
+          <HeroFallback day={day} />
+          {showCanvas && (
+            <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
+              <HeroCanvas day={day} progress={progress} active={active} onReady={() => setReady(true)} />
+            </div>
+          )}
+        </div>
+        {mode === "full" ? <ScrollOverlays progress={progress} /> : <StaticCaptions />}
+      </div>
     </div>
   );
 }

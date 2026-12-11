@@ -29,7 +29,7 @@ export function SpecTabs({ items }: { items: SpecTabItem[] }) {
 
   return (
     <div className="mt-10">
-      <div role="tablist" aria-label="Equipment types" className="-mx-5 flex overflow-x-auto border-b border-paper/20 px-5 sm:mx-0 sm:px-0">
+      <div role="tablist" aria-label="Equipment types" className="-mx-5 flex overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-paper/20 px-5 sm:mx-0 sm:px-0">
         {items.map((it, i) => (
           <button
             key={it.slug}

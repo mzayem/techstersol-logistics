@@ -69,7 +69,7 @@ function Choice({
   reg: React.InputHTMLAttributes<HTMLInputElement> & { ref?: React.Ref<HTMLInputElement> };
 }) {
   return (
-    <label className="relative flex cursor-pointer items-start gap-3 border border-paper/20 bg-white/[0.03] p-4 has-[:checked]:border-amber has-[:checked]:bg-amber/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-amber motion-safe:transition-colors motion-safe:duration-200">
+    <label className="relative flex cursor-pointer items-start gap-3 border border-paper/20 bg-white/[0.03] px-3.5 py-4 has-[:checked]:border-amber has-[:checked]:bg-amber/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-amber motion-safe:transition-colors motion-safe:duration-200">
       <input type={type} value={value} className="peer sr-only" {...reg} />
       <span
         aria-hidden
@@ -370,7 +370,7 @@ export function DispatchFitForm({
               <legend className={legendCls}>Authority status <span className="font-normal text-mute">(optional)</span></legend>
               <div className="mt-2 grid gap-3 sm:grid-cols-3">
                 {authorityOptions.map((o) => (
-                  <Choice key={o} type="radio" value={o} title={o} reg={register("authorityStatus")} />
+                  <Choice key={o} type="radio" value={o} title={o.split(", ")[0]} note={o.split(", ")[1]} reg={register("authorityStatus")} />
                 ))}
               </div>
             </fieldset>
@@ -515,7 +515,7 @@ export function DispatchFitForm({
             </fieldset>
             <fieldset>
               <legend className={legendCls}>Best time to reach you <span className="font-normal text-mute">(optional)</span></legend>
-              <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
                 {bestTimeOptions.map((o) => (
                   <Choice key={o} type="radio" value={o} title={o} reg={register("bestTime")} />
                 ))}
