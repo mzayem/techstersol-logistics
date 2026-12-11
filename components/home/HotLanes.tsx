@@ -29,9 +29,7 @@ export async function HotLanes() {
       </div>
       <HotLanesBoard lanes={lanes} rates={showRates} updatedLabel={hotLanesUpdatedLabel} updatedIso={hotLanesUpdatedIso} />
       <div className="mt-4 space-y-1 font-mono text-xs uppercase tracking-wider text-mute">
-        {anySample && <p>Example lanes shown for illustration. You see the rate and terms before you approve any load.</p>}
-        {showRates && <p>Rates move daily. Shown for reference only, not a quote.</p>}
-      </div>
+                      </div>
       <div className="mt-10"><Button href="/dispatch-fit">See if we fit your operation</Button></div>
     </Section>
   );
