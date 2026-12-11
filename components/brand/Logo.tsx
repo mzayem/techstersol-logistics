@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { GEOMETRY, type GeoNode, type Role } from "./geometry.generated";
 
 export type LogoVariant = "full" | "mark" | "stacked";
@@ -53,7 +54,7 @@ export function Logo({
   title = "Techstersol Logistics",
 }: LogoProps) {
   const geo = GEOMETRY[variant];
-  const gid = `tsl-grad-${variant}-${tone}`;
+  const gid = `tsl-grad-${useId().replace(/:/g, "")}`;
   const fill = (r: Role) => FILLS[tone][r].replace("GID", gid);
   return (
     <svg
