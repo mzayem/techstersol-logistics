@@ -40,7 +40,7 @@ const SEED: Settings = {
   address: "",
   feeMode: "hidden",
   feeValue: "",
-  showLaneRates: false,
+  showLaneRates: true,
   siteUrl: "https://logistics.techstersol.com",
 };
 
