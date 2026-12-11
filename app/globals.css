@@ -160,6 +160,8 @@ p { text-wrap: pretty; }
   border-radius: 2px;
 }
 .tone-light :focus-visible { outline-color: var(--color-ink); }
+/* Headings focused by script (tabindex=-1) are not interactive: no ring. */
+h2[tabindex="-1"]:focus-visible { outline: none; }
 
 /* Hairline border utilities */
 @utility hairline {
@@ -266,7 +268,7 @@ p { text-wrap: pretty; }
 .fit-eq:has(:checked) .fit-eq-badge { transform: scale(1); }
 .fit-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 2rem; padding: 1rem 0; background: transparent; }
 .fit-map { border: 1px solid var(--color-line); background: rgb(11 15 20 / 0.5); padding: 1rem 1rem 0.75rem; }
-.fit-map-dots circle { fill: rgb(169 178 190 / 0.38); }
+.fit-map-dots path { stroke: rgb(169 178 190 / 0.38); }
 .fit-map-cap { margin-top: 0.5rem; display: flex; justify-content: center; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--color-amber); overflow: hidden; }
 .fit-arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fit-draw 0.9s var(--ease-out-expo) forwards; filter: drop-shadow(0 0 3px rgb(245 165 36 / 0.7)); }
 .fit-arc-dot { opacity: 0; animation: fit-fade 0.4s ease-out forwards; }

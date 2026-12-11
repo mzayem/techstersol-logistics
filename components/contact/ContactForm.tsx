@@ -70,7 +70,7 @@ export function ContactForm() {
       aria-labelledby="contact-form-heading"
       className="space-y-2"
     >
-      <h2 id="contact-form-heading" className="font-display text-3xl uppercase sm:text-4xl">
+      <h2 id="contact-form-heading" className="mb-4 font-display text-3xl uppercase sm:text-4xl">
         Send us a message
       </h2>
 
