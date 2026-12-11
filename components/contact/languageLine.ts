@@ -1,1 +1,1 @@
-export const languageLine = "English · Punjabi · Hindi / Urdu";
+export const languageLine = "English · Punjabi";

@@ -5,13 +5,12 @@ import { cn } from "@/components/ui";
 const cardGreeting: Record<string, { text: string; lang: string; dir: "ltr" | "rtl"; alt?: { text: string; lang: string; dir: "ltr" | "rtl" } }> = {
   en: { text: "Hello", lang: "en", dir: "ltr" },
   pa: { text: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", lang: "pa", dir: "ltr", alt: { text: "ست سری اکال", lang: "pa-Arab", dir: "rtl" } },
-  hi: { text: "नमस्ते", lang: "hi", dir: "ltr", alt: { text: "السلام علیکم", lang: "ur", dir: "rtl" } },
 };
 
-/** Three language cards. No required props. */
+/** Language cards (English, Punjabi). No required props. */
 export function LanguageCards({ className }: { className?: string }) {
   return (
-    <ul className={cn("grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-3", className)}>
+    <ul className={cn("grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2", className)}>
       {languages.map((l) => {
         const g = cardGreeting[l.code];
         return (

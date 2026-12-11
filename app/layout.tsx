@@ -4,7 +4,6 @@ import {
   Inter,
   IBM_Plex_Mono,
   Noto_Sans_Gurmukhi,
-  Noto_Sans_Devanagari,
   Noto_Nastaliq_Urdu,
 } from "next/font/google";
 import "./globals.css";
@@ -29,7 +28,6 @@ const mono = IBM_Plex_Mono({
 });
 // Phase 2: used for the language greetings. Declared now, not preloaded.
 const gurmukhi = Noto_Sans_Gurmukhi({ variable: "--font-noto-gurmukhi", subsets: ["gurmukhi"], display: "swap", preload: false });
-const devanagari = Noto_Sans_Devanagari({ variable: "--font-noto-devanagari", subsets: ["devanagari"], display: "swap", preload: false });
 const nastaliq = Noto_Nastaliq_Urdu({ variable: "--font-noto-nastaliq", subsets: ["arabic"], display: "swap", preload: false });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -55,7 +53,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const fonts = [display, sans, mono, gurmukhi, devanagari, nastaliq]
+  const fonts = [display, sans, mono, gurmukhi, nastaliq]
     .map((f) => f.variable)
     .join(" ");
   return (

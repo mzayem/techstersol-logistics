@@ -6,7 +6,7 @@
 - [ ] MC and USDOT numbers: empty, hidden until supplied.
 - [ ] Dispatch fee: decide percentage and whether to show it (`feeMode: hidden`, neutral wording used).
 - [ ] Logo: current mark is an original draft; confirm or replace.
-- [ ] Native-speaker proofread of Punjabi, Hindi and Urdu greetings (lib/languages.ts).
+- [ ] Native-speaker proofread of Punjabi greeting (lib/languages.ts).
 - [ ] Attorney review of privacy policy and SMS/phone consent wording.
 - [ ] Hero 3D models, photos and poster/loop video (see CREDITS.md).
 - [ ] Domain: `logistics.techstersol.com` is an assumption; confirm and set NEXT_PUBLIC_SITE_URL.
