@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero, Section, FaqAccordion, CtaBand } from "@/components/ui";
-import { FitSteps, StartArea, DispatchFitForm } from "@/components/fit";
+import { FitSteps, StartArea, DispatchFitForm, FitFocus } from "@/components/fit";
 import { getEquipment, resolveEquipmentSlug } from "@/lib/equipment";
 import { faqs, resolveFaqs } from "@/lib/faq";
 import { getSettings, telHref } from "@/lib/settings";
@@ -45,9 +45,11 @@ export default async function DispatchFitPage({
         crumbs={[{ label: "Dispatch Fit" }]}
       />
       <Section tone="navy" id="start" label="01 / 03 · START">
-        <Suspense fallback={<StartArea />}>
-          <Start searchParams={searchParams} />
-        </Suspense>
+        <FitFocus>
+          <Suspense fallback={<StartArea />}>
+            <Start searchParams={searchParams} />
+          </Suspense>
+        </FitFocus>
       </Section>
       <Section tone="dark" id="steps" label="02 / 03 · WHAT TO EXPECT">
         <h2 className="mb-8 font-display text-3xl uppercase sm:text-4xl">Seven short steps</h2>
