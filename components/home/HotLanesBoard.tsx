@@ -19,6 +19,7 @@ export function HotLanesBoard({ lanes, rates, updatedLabel, updatedIso }: {
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState(false);
+  const [plays, setPlays] = useState<Record<string, number>>({});
   const [openId, setOpenId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -31,6 +32,21 @@ export function HotLanesBoard({ lanes, rates, updatedLabel, updatedIso }: {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  // After the first run, re-flap a random lane every 10-30 seconds.
+  useEffect(() => {
+    if (!run) return;
+    let t: ReturnType<typeof setTimeout>;
+    const next = () => {
+      t = setTimeout(() => {
+        const id = lanes[Math.floor(Math.random() * lanes.length)].id;
+        setPlays((p) => ({ ...p, [id]: (p[id] ?? 0) + 1 }));
+        next();
+      }, 10000 + Math.random() * 20000);
+    };
+    next();
+    return () => clearTimeout(t);
+  }, [run, lanes]);
 
   const toggle = (id: string) => setOpenId((c) => (c === id ? null : id));
   const heads = ["From", "", "To", "Equipment", "Rate / mi", "Day", "Status"];
@@ -54,7 +70,7 @@ export function HotLanesBoard({ lanes, rates, updatedLabel, updatedIso }: {
                       </div>
         </div>
         {lanes.map((l, i) => (
-          <LaneRow key={l.id} lane={l} index={i} run={run} rates={rates} open={openId === l.id} onToggle={() => toggle(l.id)} />
+          <LaneRow key={l.id} replay={plays[l.id]} lane={l} index={i} run={run} rates={rates} open={openId === l.id} onToggle={() => toggle(l.id)} />
         ))}
         <div className="flex items-center justify-between gap-4 px-4 py-3 font-mono text-[0.65rem] uppercase tracking-wider text-mute">
           <p>Sample rates. Tap any lane to flip it. Ask the desk for today’s numbers.</p>
@@ -64,7 +80,7 @@ export function HotLanesBoard({ lanes, rates, updatedLabel, updatedIso }: {
 
       <ul className="grid gap-3 lg:hidden">
         {lanes.map((l, i) => (
-          <LaneCard key={l.id} lane={l} index={i} run={run} open={openId === l.id} onToggle={() => toggle(l.id)} />
+          <LaneCard key={l.id} replay={plays[l.id]} lane={l} index={i} run={run} open={openId === l.id} onToggle={() => toggle(l.id)} />
         ))}
       </ul>
     </div>

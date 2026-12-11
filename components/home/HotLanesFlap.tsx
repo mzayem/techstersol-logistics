@@ -6,7 +6,7 @@ const POOL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 const TICK = 70;
 
 /** Cycles each character through a few random glyphs, then settles. One timer chain per string. */
-export function useFlapText(text: string, run: boolean, delay: number) {
+export function useFlapText(text: string, run: boolean, delay: number, replay = 0) {
   const [chars, setChars] = useState<string[]>(() => text.split(""));
   const [tick, setTick] = useState(0);
 
@@ -32,7 +32,7 @@ export function useFlapText(text: string, run: boolean, delay: number) {
     };
     t = setTimeout(frame, delay);
     return () => clearTimeout(t);
-  }, [text, run, delay]);
+  }, [text, run, delay, replay]);
 
   return { chars, tick };
 }
@@ -43,6 +43,7 @@ export function FlapText({
   delay = 0,
   amber = false,
   slots = 0,
+  replay = 0,
 }: {
   text: string;
   run: boolean;
@@ -50,8 +51,10 @@ export function FlapText({
   amber?: boolean;
   /** Fixed number of tiles; unused ones render as blank dim tiles, like a real board. */
   slots?: number;
+  /** Bump to re-run the flap animation. */
+  replay?: number;
 }) {
-  const { chars, tick } = useFlapText(text, run, delay);
+  const { chars, tick } = useFlapText(text, run, delay, replay);
   return (
     <>
       <span className="sr-only">{text}</span>

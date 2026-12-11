@@ -6,19 +6,19 @@ import { BackFace } from "./HotLanesRow";
 import type { LaneView } from "./HotLanesBoard";
 
 export function LaneCard({
-  lane, index, run, open, onToggle,
+  lane, index, run, replay = 0, open, onToggle,
 }: {
-  lane: LaneView; index: number; run: boolean; open: boolean; onToggle: () => void;
+  lane: LaneView; index: number; run: boolean; replay?: number; open: boolean; onToggle: () => void;
 }) {
-  const d = index * 70;
+  const d = replay ? 0 : index * 70;
   return (
     <li className="hairline bg-black/40">
       <div className="flip-row" data-flipped={open}>
         <div className="flip-face relative p-4" {...(open ? { inert: true } : {})}>
           <div className="flex flex-col gap-1.5">
-            <FlapText text={lane.origin.toUpperCase()} run={run} delay={d} />
+            <FlapText replay={replay} text={lane.origin.toUpperCase()} run={run} delay={d} />
             <span aria-hidden className="text-amber">↓</span>
-            <FlapText text={lane.destination.toUpperCase()} run={run} delay={d + 40} />
+            <FlapText replay={replay} text={lane.destination.toUpperCase()} run={run} delay={d + 40} />
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="font-mono text-xs uppercase tracking-wider text-mute">{lane.equipmentName} · Pickup {lane.pickupDay}</span>

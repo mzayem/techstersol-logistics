@@ -27,23 +27,23 @@ export function BackFace({ lane, onClose }: { lane: LaneView; onClose: () => voi
 }
 
 export function LaneRow({
-  lane, index, run, rates, open, onToggle,
+  lane, index, run, replay = 0, rates, open, onToggle,
 }: {
-  lane: LaneView; index: number; run: boolean; rates: boolean; open: boolean; onToggle: () => void;
+  lane: LaneView; index: number; run: boolean; replay?: number; rates: boolean; open: boolean; onToggle: () => void;
 }) {
-  const d = index * 70;
+  const d = replay ? 0 : index * 70;
   return (
     <div role="rowgroup" className="hairline-b">
       <div className="flip-row" data-flipped={open}>
         <div role="row" className={`flip-face relative grid items-center gap-x-3 px-4 py-2.5 ${rowCols()}`} {...(open ? { inert: true } : {})}>
-          <div role="cell"><FlapText text={lane.origin.replace(",", "").toUpperCase()} run={run} delay={d} slots={13} /></div>
+          <div role="cell"><FlapText replay={replay} text={lane.origin.replace(",", "").toUpperCase()} run={run} delay={d} slots={13} /></div>
           <div role="cell" aria-hidden className="text-center text-amber">→</div>
-          <div role="cell"><FlapText text={lane.destination.replace(",", "").toUpperCase()} run={run} delay={d + 40} slots={14} /></div>
-          <div role="cell"><FlapText text={lane.equipmentShort} run={run} delay={d + 80} slots={10} /></div>
-          <div role="cell"><FlapText text={lane.ratePerMile ?? ""} run={run} delay={d + 120} amber slots={6} /></div>
-          <div role="cell"><FlapText text={lane.pickupDay} run={run} delay={d + 160} slots={3} /></div>
+          <div role="cell"><FlapText replay={replay} text={lane.destination.replace(",", "").toUpperCase()} run={run} delay={d + 40} slots={14} /></div>
+          <div role="cell"><FlapText replay={replay} text={lane.equipmentShort} run={run} delay={d + 80} slots={10} /></div>
+          <div role="cell"><FlapText replay={replay} text={lane.ratePerMile ?? ""} run={run} delay={d + 120} amber slots={6} /></div>
+          <div role="cell"><FlapText replay={replay} text={lane.pickupDay} run={run} delay={d + 160} slots={3} /></div>
           <div role="cell">
-            <FlapText text={statusLabel[lane.status].toUpperCase()} run={run} delay={d + 200} amber={lane.status !== "booked"} slots={7} />
+            <FlapText replay={replay} text={statusLabel[lane.status].toUpperCase()} run={run} delay={d + 200} amber={lane.status !== "booked"} slots={7} />
           </div>
           <button
             type="button"
