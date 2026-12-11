@@ -1,4 +1,4 @@
-import { Button, Chip, Section, SectionHeading } from "@/components/ui";
+import { Button, Section, SectionHeading } from "@/components/ui";
 import { hotLanes, hotLanesUpdatedIso, hotLanesUpdatedLabel } from "@/lib/hot-lanes.seed";
 import { equipment } from "@/lib/equipment";
 import { getSettings } from "@/lib/settings";
@@ -17,7 +17,6 @@ export async function HotLanes() {
       typicalFreight: e?.typicalFreight ?? "",
     };
   });
-  const anySample = hotLanes.some((l) => l.isSample);
   // Rates stay hidden unless the setting is on AND a lane actually carries a rate.
   const showRates = settings.showLaneRates && hotLanes.some((l) => l.ratePerMile);
 
@@ -25,7 +24,6 @@ export async function HotLanes() {
     <Section tone="dark" id="hot-lanes" label="Hot lanes this week" labelledBy="lanes-title">
       <div className="flex flex-wrap items-end gap-4">
         <SectionHeading id="lanes-title" title="Hot lanes this week" intro="A look at the lanes our desk is working right now. Tap a lane to see details." />
-        {anySample && <Chip className="mb-2">Example lanes</Chip>}
       </div>
       <HotLanesBoard lanes={lanes} rates={showRates} updatedLabel={hotLanesUpdatedLabel} updatedIso={hotLanesUpdatedIso} />
       <div className="mt-4 space-y-1 font-mono text-xs uppercase tracking-wider text-mute">
