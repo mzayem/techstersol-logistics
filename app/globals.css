@@ -1,26 +1,286 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Dark mode is class-based (next-themes sets .dark on <html>). */
+@custom-variant dark (&:is(.dark *, .tone-dark *));
+
+/* `lt:` = "this element sits on a light surface": a tone="light" section, or
+   an auto/soft section (or the header) while the LIGHT theme is active.
+   Replaces the old [.tone-light_&]: arbitrary variant. */
+@custom-variant lt (&:is(.tone-light *, html:not(.dark) .tone-auto *, html:not(.dark) .tone-soft *));
+
+/*
+ * Techstersol Logistics theme. Tokens live in @theme so Tailwind generates
+ * utilities (bg-charcoal, text-paper, border-hairline, font-display ...).
+ *
+ * WCAG AA pairs (computed, ratio >= 4.5 for text):
+ *   paper  #F4F2EE on charcoal #0B0F14  ~16.6   | paper on navy #0F1B2D ~15
+ *   mute   #A9B2BE on charcoal           ~8.9   | mute on navy        ~7.9
+ *   amber  #F5A524 on charcoal           ~9.3   | amber on navy       ~8.3
+ *   ink    #11161D on amber              ~8.6   (button label)
+ *   ink    #11161D on paper              ~16.2  | ink-mute #4B5563 on paper ~6.9
+ *   amber-ink #8A5200 on paper           ~5.9   (amber label on light sections)
+ *   green-ink #166A3A on paper           ~5.9   (green text on light)
+ * Raw amber / green (#1F8A4C) are NOT for small text on paper.
+ */
+@theme {
+  --color-charcoal: #0b0f14;
+  --color-navy: #0f1b2d;
+  --color-navy-2: #14243b;
+  --color-paper: #f4f2ee;
+  --color-ink: #11161d;
+  --color-fog: #e8eaed;
+  --color-mute: #a9b2be; /* muted text on dark */
+  --color-ink-mute: #4b5563; /* muted text on light */
+  --color-amber: #f5a524;
+  --color-amber-soft: #ffc766; /* hover / highlights on dark */
+  --color-amber-dim: #7a5210; /* amber tint backgrounds (dark) */
+  --color-amber-ink: #8a5200; /* amber text on light */
+  --color-green: #1f8a4c;
+  --color-green-ink: #166a3a;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-light: rgb(17 22 29 / 0.14);
+
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-gurmukhi: var(--font-noto-gurmukhi), sans-serif;
+  --font-devanagari: var(--font-noto-devanagari), sans-serif;
+  --font-nastaliq: var(--font-noto-nastaliq), serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-road: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
+/* Semantic, theme-aware colours (values come from :root / .dark below).
+   Utilities: bg-surface bg-surface-2 bg-card text-body text-muted-fg
+   border-border ring-ring text-accent-text bg-popover */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-body: var(--foreground);
+  --color-muted-fg: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-accent-text: var(--accent-text);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Light is the default theme. */
+:root {
+  --header-h: 4.5rem;
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #11161d;
+  --muted-foreground: #4b5563;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --card: #ffffff;
+  --border: rgb(17 22 29 / 0.14);
+  --ring: #8a5200;
+  --accent-text: #8a5200;
+  --popover: #ffffff;
+  --popover-foreground: #11161d;
+}
+/* Dark theme, and permanently-dark "cinematic" bands (.tone-dark). */
+.dark,
+.tone-dark {
+  --background: #0b0f14;
+  --foreground: #f4f2ee;
+  --muted-foreground: #a9b2be;
+  --surface: #0b0f14;
+  --surface-2: #0f1b2d;
+  --card: rgb(255 255 255 / 0.03);
+  --border: rgb(255 255 255 / 0.1);
+  --ring: #f5a524;
+  --accent-text: #f5a524;
+  --popover: #0f1b2d;
+  --popover-foreground: #f4f2ee;
+}
+.dark { color-scheme: dark; }
+
+/* In the LIGHT theme, auto/soft sections (and the header) flip the legacy
+   "on dark" tokens so existing text-paper / text-mute / border-paper/.. /
+   hairline classes read correctly on white. .keep-dark opts a subtree back. */
+html:not(.dark) :is(.tone-auto, .tone-soft) {
+  --color-paper: #11161d;
+  --color-mute: #4b5563;
+  --color-line: rgb(17 22 29 / 0.14);
+  --color-amber-soft: #8a5200;
+}
+html:not(.dark) :is(.tone-auto, .tone-soft) .keep-dark {
+  --color-paper: #f4f2ee;
+  --color-mute: #a9b2be;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-amber-soft: #ffc766;
+}
+html:not(.dark) :is(.tone-auto, .tone-soft) :focus-visible { outline-color: var(--color-ink); }
+html:not(.dark) :is(.tone-auto, .tone-soft) .mile-label { color: var(--color-amber-ink); }
+html:not(.dark) :is(.tone-auto, .tone-soft) .keep-dark .mile-label { color: var(--color-amber); }
+/* Film grain is a dark-only effect. */
+html:not(.dark) .tone-auto.grain::after,
+html:not(.dark) .tone-soft.grain::after { display: none; }
+
+html {
+  background: var(--background);
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+::selection { background: var(--color-amber); color: var(--color-ink); }
+
+/* Focus: visible everywhere, amber on dark, ink on light sections. */
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.tone-light :focus-visible { outline-color: var(--color-ink); }
+
+/* Hairline border utilities */
+@utility hairline {
+  border: 1px solid var(--color-line);
+}
+@utility hairline-t { border-top: 1px solid var(--color-line); }
+@utility hairline-b { border-bottom: 1px solid var(--color-line); }
+.tone-light .hairline,
+.tone-light.hairline { border-color: var(--color-line-light); }
+.tone-light .hairline-t { border-top-color: var(--color-line-light); }
+.tone-light .hairline-b { border-bottom-color: var(--color-line-light); }
+
+/* Mile-marker label: amber mono small caps */
+@utility mile-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-amber);
+}
+.tone-light .mile-label { color: var(--color-amber-ink); }
+
+/* Film grain: cheap SVG noise, fixed, non-interactive. Add `grain` to a
+   positioned element (or use <body class="grain"> via the layout). */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--color-amber);
+  color: var(--color-ink);
+  font-weight: 600;
+  transition: top 0.2s var(--ease-out-expo);
+}
+.skip-link:focus { top: 1rem; }
+
+/* Reduced motion: no smooth scroll, near-instant transitions */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Equipment art (eq-) ---- */
+.eq-art .eq-d { stroke-dasharray: 1; stroke-dashoffset: 1; animation: eq-draw 0.9s ease-out forwards; }
+.eq-art .eq-g { animation: eq-slide 0.9s ease-out both; }
+.eq-art .eq-a { opacity: 0; animation: eq-fade 0.5s ease-out 0.6s forwards; }
+@keyframes eq-draw { to { stroke-dashoffset: 0; } }
+@keyframes eq-slide { from { transform: translateX(-14px); } to { transform: translateX(0); } }
+@keyframes eq-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .eq-art .eq-d { animation: none; stroke-dashoffset: 0; }
+  .eq-art .eq-g { animation: none; }
+  .eq-art .eq-a { animation: none; opacity: 1; }
+}
+
+/* ===== Dispatch Fit (fit-) ===== */
+.fit-panel { border: 1px solid var(--color-line); background: rgb(255 255 255 / 0.03); }
+.fit-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+.fit-seg > span { height: 4px; background: rgb(244 242 238 / 0.15); transition: background-color 0.4s var(--ease-out-expo); }
+.fit-seg > span[data-on="true"] { background: var(--color-amber); }
+.fit-field {
+  display: block; width: 100%; min-height: 3rem; margin-top: 0.5rem; padding: 0.75rem 1rem;
+  background: rgb(11 15 20 / 0.7); border: 1px solid rgb(244 242 238 / 0.25); color: var(--color-paper);
+  border-radius: 0; transition: border-color 0.2s;
+}
+.fit-field::placeholder { color: var(--color-mute); }
+.fit-field:hover { border-color: rgb(244 242 238 / 0.45); }
+.fit-field:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 2px; border-color: var(--color-amber); }
+.fit-field[aria-invalid="true"] { border-color: #ffb4a8; }
+.fit-eq { position: relative; display: flex; flex-direction: column; gap: 0.5rem; cursor: pointer; padding: 0.75rem; border: 1px solid rgb(244 242 238 / 0.2); background: rgb(255 255 255 / 0.03); transition: border-color 0.2s, background-color 0.2s; }
+.fit-eq:hover { border-color: rgb(244 242 238 / 0.4); }
+.fit-eq:has(:checked) { border-color: var(--color-amber); background: rgb(245 165 36 / 0.1); }
+.fit-eq:has(:focus-visible) { outline: 2px solid var(--color-amber); outline-offset: 2px; }
+.fit-eq-art { aspect-ratio: 16 / 9; overflow: hidden; display: grid; place-items: center; color: var(--color-mute); }
+.fit-eq:has(:checked) .fit-eq-art { color: var(--color-amber); }
+.fit-eq-art > * { width: 100%; height: 100%; }
+.fit-eq-art figcaption, .fit-eq-art [data-caption], .fit-eq-art [data-grid] { display: none; }
+.fit-eq-badge { position: absolute; top: 0.5rem; right: 0.5rem; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: var(--color-amber); color: var(--color-ink); font-size: 0.7rem; line-height: 1; transform: scale(0); transition: transform 0.2s var(--ease-out-expo); }
+.fit-eq:has(:checked) .fit-eq-badge { transform: scale(1); }
+.fit-actions { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 2rem; padding: 1rem 0; background: linear-gradient(to top, var(--color-navy) 70%, transparent); }
+.fit-map { border: 1px solid var(--color-line); background: rgb(11 15 20 / 0.5); padding: 1rem 1rem 0.75rem; }
+.fit-map-dots circle { fill: rgb(169 178 190 / 0.38); }
+.fit-map-cap { margin-top: 0.5rem; display: flex; justify-content: center; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--color-amber); overflow: hidden; }
+.fit-arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fit-draw 0.9s var(--ease-out-expo) forwards; filter: drop-shadow(0 0 3px rgb(245 165 36 / 0.7)); }
+.fit-arc-dot { opacity: 0; animation: fit-fade 0.4s ease-out forwards; }
+.fit-pop { transform-box: fill-box; transform-origin: center; animation: fit-fade 0.5s ease-out both; }
+.fit-pulse { transform-box: fill-box; transform-origin: center; animation: fit-ping 2s ease-out infinite; }
+.fit-ticket {
+  --notch: 74%; position: relative; background: var(--color-paper); color: var(--color-ink); padding: 1.25rem 1.25rem 1rem;
+  -webkit-mask: radial-gradient(circle 10px at 0 var(--notch), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% var(--notch), #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 10px at 0 var(--notch), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% var(--notch), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.fit-trow { display: flex; justify-content: space-between; gap: 1rem; padding: 0.625rem 0; border-top: 1px dashed rgb(17 22 29 / 0.28); }
+.fit-stub { margin-top: 1.25rem; padding-top: 1rem; border-top: 2px dashed rgb(17 22 29 / 0.3); color: var(--color-ink); }
+.fit-fill { animation: fit-slide 0.45s var(--ease-out-expo) both; }
+@keyframes fit-draw { to { stroke-dashoffset: 0; } }
+@keyframes fit-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fit-ping { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes fit-slide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
