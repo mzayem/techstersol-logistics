@@ -41,7 +41,7 @@ export default async function ServicesPage() {
       <Section tone="auto" id="compare" label="03 / 04 · COMPARE">
         <ComparisonTable company={s.companyName} />
       </Section>
-      <Section tone="soft" id="spec-sheet" label="04 / 04 · SPEC SHEET">
+      <Section tone="navy" id="spec-sheet" label="04 / 04 · SPEC SHEET">
         <SectionHeading title="Compare equipment" className="mb-10" />
         <SpecTabs items={equipment.map(({ slug, name, specLine, tagline, payload, capacity, typicalFreight, corridors, insurance }) => ({ slug, name, specLine, tagline, payload, capacity, typicalFreight, corridors, insurance }))} disclaimer={specDisclaimer} />
       </Section>
