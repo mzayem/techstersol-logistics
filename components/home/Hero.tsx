@@ -6,12 +6,12 @@ const chips = ["No forced dispatch", "Direct broker setup", "Paperwork handled"]
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="tone-auto grain relative bg-surface text-body">
-      <div className="overflow-hidden pb-8 pt-10 sm:pb-10 sm:pt-14">
+      <div className="overflow-hidden pb-2 pt-10 sm:pb-2 sm:pt-14">
         <Container className="relative z-10">
           <MileLabel>Mile 001 · Truck dispatch for carriers with their own authority</MileLabel>
           <div className="mt-5 grid items-end gap-x-12 gap-y-6 lg:grid-cols-[1.35fr_1fr]">
             <h1 id="hero-title" className="font-display text-5xl uppercase leading-[0.95] sm:text-7xl lg:text-8xl">
-              Your truck.<br />Your lanes.<br /><span className="text-amber-text">Your call.</span>
+              Your truck.{" "}<br />Your lanes.{" "}<br /><span className="text-amber-text">Your call.</span>
             </h1>
             <div>
               <p className="text-lg text-mute">

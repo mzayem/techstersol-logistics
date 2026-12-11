@@ -14,7 +14,7 @@ export function SpecSheet() {
     ],
   }));
   return (
-    <Section tone="navy" id="spec-sheet" label="03 · Spec sheet" labelledBy="spec-title">
+    <Section tone="navy" id="spec-sheet" label="04 · Spec sheet" labelledBy="spec-title">
       <SectionHeading id="spec-title" title="Know your rig before you book" intro="Compare trailer length, weight and cargo by equipment type, so you can see what fits your truck." />
       <SpecTabs items={items} />
       <p className="mt-6 text-sm text-mute">{specDisclaimerLong}</p>

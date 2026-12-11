@@ -17,7 +17,7 @@ export async function HowItWorks() {
     ["Hit the road", "Your dispatcher sends load options. You approve, pick up, deliver and get paid."],
   ];
   return (
-    <Section tone="light" id="how-it-works" label="04 · How it works" labelledBy="how-title">
+    <Section tone="light" id="how-it-works" label="05 · How it works" labelledBy="how-title">
       <SectionHeading id="how-title" title="Four steps from packet to pickup" intro="No long contracts to decode and no guesswork. Here is how we get you moving." />
       <div className="mt-12 grid gap-10 lg:grid-cols-[3fr_2fr]">
         <ol className="space-y-8">

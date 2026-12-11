@@ -21,7 +21,7 @@ export async function HotLanes() {
   const showRates = settings.showLaneRates && hotLanes.some((l) => l.ratePerMile);
 
   return (
-    <Section tone="dark" id="hot-lanes" label="Hot lanes this week" labelledBy="lanes-title">
+    <Section tone="dark" id="hot-lanes" label="03 · Hot lanes this week" labelledBy="lanes-title">
       <div className="flex flex-wrap items-end gap-4">
         <SectionHeading id="lanes-title" title="Hot lanes this week" intro="A look at the lanes our desk is working right now. Tap a lane to see details." />
       </div>
