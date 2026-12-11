@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { stateName } from "@/lib/schemas/dispatch-fit";
+import { DRIVER_AVATAR_SVG } from "./avatar-svg";
 import type { LeadProfile } from "./templates";
 
 /**
@@ -82,14 +83,16 @@ export async function renderProfilePdf(p: LeadProfile, company: string): Promise
   const name = clean(p.name) || "Carrier";
   const comp = clean(p.company ?? "");
   y -= 44;
-  // generic driver avatar (vector)
+  // generic driver avatar: SVG rasterised to PNG
   const ax = M + 24, ay = y + 8;
-  page.drawCircle({ x: ax, y: ay, size: 26, color: NAVY, borderColor: AMBER, borderWidth: 2 });
-  page.drawSvgPath("M-15 15C-14 7 -8 0 0 0S14 7 15 15Z", { x: ax, y: ay - 9, color: AMBER, scale: 1 });
-  page.drawRectangle({ x: ax - 5, y: ay - 6, width: 10, height: 10, color: rgb(0.77, 0.55, 0.39) });
-  page.drawEllipse({ x: ax, y: ay + 4, xScale: 9, yScale: 10, color: rgb(0.93, 0.74, 0.55) });
-  page.drawSvgPath("M-9.5 0C-9.5 -8 -5 -12 0 -12S9.5 -8 9.5 0Z", { x: ax, y: ay + 14, color: rgb(0.1, 0.2, 0.36), scale: 1 });
-  page.drawRectangle({ x: ax - 11, y: ay + 13.5, width: 22, height: 2.2, color: rgb(0.04, 0.09, 0.15) });
+  try {
+    const sharp = (await import("sharp")).default;
+    const av = await pdf.embedPng(await sharp(Buffer.from(DRIVER_AVATAR_SVG)).resize(256, 256).png().toBuffer());
+    page.drawImage(av, { x: ax - 26, y: ay - 26, width: 52, height: 52 });
+    page.drawCircle({ x: ax, y: ay, size: 27, borderColor: AMBER, borderWidth: 2 });
+  } catch {
+    page.drawCircle({ x: ax, y: ay, size: 26, color: NAVY, borderColor: AMBER, borderWidth: 2 });
+  }
   page.drawText(name.toUpperCase(), { x: M + 64, y: y + 12, size: 18, font: bold, color: INK });
   if (comp) page.drawText(comp, { x: M + 64, y: y - 4, size: 10, font: regular, color: MUTE });
 
