@@ -6,8 +6,8 @@ export const contentType = "image/png";
 
 export default function Image() {
   return ogCard({
-    kicker: "Truck dispatch",
-    title: "Your truck. Your lanes. Your call.",
-    sub: "Dispatch for owner-operators and small fleets, lower 48.",
+    kicker: "Owner-operators and small fleets",
+    title: "Truck dispatch",
+    sub: "Lower 48 · No forced dispatch",
   });
 }
