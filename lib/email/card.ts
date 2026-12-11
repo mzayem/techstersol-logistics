@@ -91,7 +91,7 @@ export async function renderProfilePdf(p: LeadProfile, company: string): Promise
   page.drawSvgPath("M-9.5 0C-9.5 -8 -5 -12 0 -12S9.5 -8 9.5 0Z", { x: ax, y: ay + 14, color: rgb(0.1, 0.2, 0.36), scale: 1 });
   page.drawRectangle({ x: ax - 11, y: ay + 13.5, width: 22, height: 2.2, color: rgb(0.04, 0.09, 0.15) });
   page.drawText(name.toUpperCase(), { x: M + 64, y: y + 12, size: 18, font: bold, color: INK });
-  page.drawText(comp || "-", { x: M + 64, y: y - 4, size: 10, font: regular, color: MUTE });
+  if (comp) page.drawText(comp, { x: M + 64, y: y - 4, size: 10, font: regular, color: MUTE });
 
   // equipment chips
   y -= 40;
@@ -115,7 +115,6 @@ export async function renderProfilePdf(p: LeadProfile, company: string): Promise
   const operation = p.operation === "Fleet" && p.truckCount ? `Fleet, ${p.truckCount} trucks` : p.operation;
   const rows: [string, string][] = [
     ["OPERATION", operation],
-    ["AUTHORITY", p.authorityStatus || "-"],
     ["HOME BASE", base || "-"],
     ["DEADHEAD", p.deadhead || "-"],
     ["LANES", p.regions.join(", ")],
@@ -126,6 +125,7 @@ export async function renderProfilePdf(p: LeadProfile, company: string): Promise
     ["EMAIL", p.email],
     ["BEST CONTACT", [p.contactMethod, p.bestTime].filter(Boolean).join(", ") || "-"],
   ];
+  if (p.authorityStatus) rows.splice(1, 0, ["AUTHORITY", p.authorityStatus]);
   if (p.notes?.trim()) rows.push(["NOTES", p.notes.trim()]);
 
   y -= 26;

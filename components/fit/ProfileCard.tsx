@@ -149,18 +149,20 @@ export function DispatchTicket({
   headerRight?: string;
 }) {
   const rows = rowsIn ?? summaryRows(values);
+  // On the last step (review) or once sent, optional fields the visitor left empty are hidden.
+  const final = headerRight !== undefined || (step ?? 1) >= 7;
   const byKey = Object.fromEntries(rows.map((r) => [r.key, r.value]));
   const name = values.name?.trim() ?? "";
   const company = values.company?.trim() ?? "";
   const seed = [company, name].filter(Boolean).join(" ");
   const id = `TSL-${(hash(seed || "profile") % 100000).toString().padStart(5, "0")}`;
   const eq = values.equipment ?? [];
-  const details: [string, string][] = [
+  const details = [
     ["Operation", byKey.operation],
     ["Home base", byKey.base],
     ["Home time", byKey.homeTime],
     ["Authority", values.authorityStatus || EMPTY],
-  ];
+  ].filter(([k, v]) => !(final && k === "Authority" && (!v || v === EMPTY))) as [string, string][];
   return (
     <div className="fit-ticket !p-0">
       <div className="flex items-center justify-between bg-navy px-5 py-3.5 text-paper">
@@ -179,7 +181,7 @@ export function DispatchTicket({
             <p key={name} className={`truncate font-display text-2xl uppercase leading-none ${name ? "fit-fill text-ink" : "text-ink-mute"}`}>
               {name || "Your name"}
             </p>
-            <p className="mt-1.5 truncate text-sm text-ink-mute">{company || "Your company"}</p>
+            {(company || !final) && <p className="mt-1.5 truncate text-sm text-ink-mute">{company || "Your company"}</p>}
           </div>
         </div>
 
