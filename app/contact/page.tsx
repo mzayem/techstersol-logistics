@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/seo";
 import { PageHero, Section, Card, Button } from "@/components/ui";
 import { ContactForm, ReachDesk } from "@/components/contact";
 import { getSettings } from "@/lib/settings";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Call, email or send a message to the Techstersol Logistics dispatch desk. We reply within one business day. Or start with Dispatch Fit and skip the back and forth.",
   alternates: { canonical: "/contact" },
+  ...social("Contact the Dispatch Desk", "Call, email or send a message to the Techstersol Logistics dispatch desk. We reply within one business day. Or start with Dispatch Fit and skip the back and forth.", "/contact"),
 };
 
 export default async function ContactPage() {

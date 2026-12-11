@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/seo";
 import { Suspense } from "react";
 import { PageHero, Section, FaqAccordion, CtaBand } from "@/components/ui";
 import { FitSteps, StartArea, DispatchFitForm, FitFocus } from "@/components/fit";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   description:
     "Tell us your equipment, lanes and home time in about 2 minutes. Get matched with a dispatcher for your truck. Lower 48, owner-operators and fleets.",
   alternates: { canonical: "/dispatch-fit" },
+  ...social("Dispatch Fit: Build Your Dispatch Profile", "Tell us your equipment, lanes and home time in about 2 minutes. Get matched with a dispatcher for your truck. Lower 48, owner-operators and fleets.", "/dispatch-fit"),
 };
 
 async function Start({ searchParams }: { searchParams: Promise<{ equipment?: string | string[] }> }) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/seo";
 import { PageHero, Section, SectionHeading, CtaBand } from "@/components/ui";
 import { EquipmentCard } from "@/components/services/EquipmentCard";
 import { BackOfficeList } from "@/components/services/BackOfficeList";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description:
     "Dispatch for dry van, reefer, flatbed, step deck, power only, box truck and hotshot. Rate negotiation, paperwork handled, no forced dispatch.",
   alternates: { canonical: "/services" },
+  ...social("Truck Dispatch Services by Equipment Type", "Dispatch for dry van, reefer, flatbed, step deck, power only, box truck and hotshot. Rate negotiation, paperwork handled, no forced dispatch.", "/services"),
 };
 
 export default async function ServicesPage() {

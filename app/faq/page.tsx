@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/seo";
 import { PageHero, Section, FaqAccordion, Button, CtaBand } from "@/components/ui";
 import { faqs, faqGroups, resolveFaqs } from "@/lib/faq";
 import { getSettings } from "@/lib/settings";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Straight answers on documents, new MC authorities, rates, paperwork, pay and cost. How Techstersol Logistics dispatches owner-operators and fleets in the lower 48.",
   alternates: { canonical: "/faq" },
+  ...social("Truck Dispatch FAQ: Pay, Fees & Setup", "Straight answers on documents, new MC authorities, rates, paperwork, pay and cost. How Techstersol Logistics dispatches owner-operators and fleets in the lower 48.", "/faq"),
 };
 
 export default async function FaqPage() {

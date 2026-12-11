@@ -41,6 +41,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Dedicated truck dispatch for owner-operators and small fleets. No forced dispatch, rate negotiation and paperwork handled. Lower 48. Find your fit.",
     openGraph: { siteName: s.companyName, type: "website", locale: "en_US" },
+    twitter: { card: "summary_large_image" },
+    formatDetection: { telephone: true, email: true, address: false },
   };
 }
 

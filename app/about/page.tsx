@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/seo";
 import { PageHero, Section, SectionHeading, CtaBand } from "@/components/ui";
 import { DispatchDesk } from "@/components/about/DispatchDesk";
 import { ValueGrid } from "@/components/about/ValueGrid";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   description:
     "Techstersol Logistics is a carrier-first truck dispatch service. Your truck, your rules: no forced dispatch, honest rates and paperwork handled. Lower 48.",
   alternates: { canonical: "/about" },
+  ...social("About Techstersol Logistics | Carrier-First Truck Dispatch", "Techstersol Logistics is a carrier-first truck dispatch service. Your truck, your rules: no forced dispatch, honest rates and paperwork handled. Lower 48.", "/about"),
 };
 
 export default function AboutPage() {

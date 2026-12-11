@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/seo";
 import { CtaBand } from "@/components/ui";
 import { getSettings } from "@/lib/settings";
 import {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   description:
     "Dedicated truck dispatch for owner-operators and small fleets. No forced dispatch, rate negotiation and paperwork handled. Lower 48. Find your fit.",
   alternates: { canonical: "/" },
+  ...social("Truck Dispatch Service for Owner-Operators | Techstersol Logistics", "Dedicated truck dispatch for owner-operators and small fleets. No forced dispatch, rate negotiation and paperwork handled. Lower 48. Find your fit.", "/"),
 };
 
 export default async function Home() {

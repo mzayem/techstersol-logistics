@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/seo";
 import { PageHero } from "@/components/ui";
 import { LegalDoc, type LegalSection } from "@/components/legal";
 import { getSettings, telHref } from "@/lib/settings";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Privacy Policy. How Techstersol Logistics collects and uses information from our website and forms.",
   alternates: { canonical: "/privacy-policy" },
+  ...social("Privacy Policy", "Privacy Policy. How Techstersol Logistics collects and uses information from our website and forms.", "/privacy-policy"),
 };
 
 // Static publish date (no new Date() under Cache Components). Update on each revision.
