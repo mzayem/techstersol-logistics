@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Techstersol Logistics"><defs><linearGradient id="tsl-g" gradientUnits="userSpaceOnUse" x1="36" y1="14" x2="136" y2="76"><stop offset="0" stop-color="#FFC24D"/><stop offset=".55" stop-color="#F5A524"/><stop offset="1" stop-color="#E8860C"/></linearGradient></defs><rect width="1024" height="1024" rx="226" fill="#0B0F14"/><g transform="translate(87.3 220.6) scale(6.2)"><path d="M48 14H98V64H77.53A13 13 0 0 0 54.47 64H40V22Z" fill="url(#tsl-g)"/><path d="M102 26H120L134 44V64H129.53A13 13 0 0 0 106.47 64H102ZM108 32H117L126 43H108Z" fill="url(#tsl-g)" fill-rule="evenodd"/><path d="M56 70a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM62 70a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z" fill="#E8EAED" fill-rule="evenodd"/><path d="M108 70a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM114 70a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z" fill="#E8EAED" fill-rule="evenodd"/><rect x="18" y="23.5" width="14" height="5" fill="#E8EAED"/><circle cx="18" cy="26" r="4.5" fill="#E8EAED"/><rect x="8" y="37.5" width="24" height="5" fill="#E8EAED"/><circle cx="8" cy="40" r="4.5" fill="#E8EAED"/><rect x="22" y="51.5" width="10" height="5" fill="#E8EAED"/><circle cx="22" cy="54" r="4.5" fill="#E8EAED"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Techstersol Logistics">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC24D"/><stop offset="1" stop-color="#EE8F12"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="226" fill="url(#g)"/>
+<g fill="#0F1B2D">
+<rect x="104" y="270" width="500" height="360" rx="34"/>
+<path d="M636 380H790L920 540V630H636Z"/>
+</g>
+<path d="M690 436H772L852 536H690Z" fill="#FFC24D"/>
+<g fill="#0F1B2D" stroke="#F5A524" stroke-width="26">
+<circle cx="280" cy="650" r="92"/><circle cx="470" cy="650" r="92"/><circle cx="780" cy="650" r="92"/>
+</g>
+<g fill="#F4F2EE"><circle cx="280" cy="650" r="30"/><circle cx="470" cy="650" r="30"/><circle cx="780" cy="650" r="30"/></g>
+</svg>

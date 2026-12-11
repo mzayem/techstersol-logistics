@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { carrierConfirmationEmail, contactNotificationEmail, leadNotificationEmail, type LeadProfile } from "@/lib/email/templates";
 import { renderProfilePdf } from "@/lib/email/card";
 import { getMailConfig } from "@/lib/email/transport";
 import { sendMail } from "@/lib/email/send";
+import { submitContact } from "@/app/actions/contact";
 import { getSettings } from "@/lib/settings";
 
 /** Dev-only: GET /api/dev/email-test sends one of each email, only to ADMIN_NOTIFY_EMAIL. 404 in production. */
@@ -29,9 +30,18 @@ const lead: LeadProfile = {
   bestTime: "Morning",
 };
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   if (process.env.NODE_ENV === "production") return new NextResponse("Not found", { status: 404 });
   const to = getMailConfig().adminNotify;
+  // ?real=contact runs the real contact server action (validation + notification to all recipients).
+  if (req.nextUrl.searchParams.get("real") === "contact") {
+    const res = await submitContact({
+      name: "Test Carrier", company: "Test Freight LLC", email: to, phone: "(555) 010-0123",
+      equipment: "Dry Van", mcOrUsdot: "MC-000000", contactMethod: "Email",
+      message: "TEST message sent through the real contact form action. Please ignore.", smsConsent: false, website: "",
+    });
+    return NextResponse.json({ contactAction: res });
+  }
   const settings = await getSettings();
   const now = new Date().toISOString();
   const pdf = await renderProfilePdf(lead, settings.companyName);
