@@ -39,7 +39,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("relative py-20 sm:py-28", toneClass[tone], className)}
+      className={cn("relative py-20 [content-visibility:auto] [contain-intrinsic-size:auto_900px] sm:py-28", toneClass[tone], className)}
     >
       <Container className={containerClassName}>
         {(label || mile) && (
