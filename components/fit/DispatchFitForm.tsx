@@ -206,15 +206,17 @@ export function DispatchFitForm({
     return false;
   }
 
+  // Phones: bring the top of the form back into view when the step changes.
+  useEffect(() => {
+    if (!hydrated.current) return;
+    const el = formRef.current;
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [step]);
+
   function goTo(n: number) {
     setTouched(true);
     setStep(n);
     track(n);
-    // Phones: bring the top of the form back into view when the step changes.
-    requestAnimationFrame(() => {
-      const el = formRef.current;
-      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
   }
   function next() {
     if (validateStep(step)) goTo(Math.min(TOTAL, step + 1));
