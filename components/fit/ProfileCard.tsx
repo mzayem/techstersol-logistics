@@ -1,5 +1,6 @@
 "use client";
 
+import { DriverAvatar } from "./DriverAvatar";
 import { Logo } from "@/components/brand/Logo";
 import { regions, anywhereRegion } from "@/lib/regions";
 import { stateName, type FitFormValues } from "@/lib/schemas/dispatch-fit";
@@ -152,13 +153,6 @@ export function DispatchTicket({
   const name = values.name?.trim() ?? "";
   const company = values.company?.trim() ?? "";
   const seed = [company, name].filter(Boolean).join(" ");
-  const initials =
-    (name || company)
-      .split(/s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((w) => w[0]?.toUpperCase())
-      .join("") || "TS";
   const id = `TSL-${(hash(seed || "profile") % 100000).toString().padStart(5, "0")}`;
   const eq = values.equipment ?? [];
   const details: [string, string][] = [
@@ -180,12 +174,7 @@ export function DispatchTicket({
       <div className="px-5 pb-1 pt-5">
         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-mute">Carrier profile</p>
         <div className="mt-3 flex items-center gap-4">
-          <div
-            aria-hidden
-            className="grid size-14 shrink-0 place-items-center rounded-full bg-navy font-display text-xl tracking-wide text-amber ring-2 ring-amber/70 ring-offset-2 ring-offset-paper"
-          >
-            {initials}
-          </div>
+          <DriverAvatar className="size-14 shrink-0 rounded-full ring-2 ring-amber/70 ring-offset-2 ring-offset-paper" />
           <div className="min-w-0">
             <p key={name} className={`truncate font-display text-2xl uppercase leading-none ${name ? "fit-fill text-ink" : "text-ink-mute"}`}>
               {name || "Your name"}
