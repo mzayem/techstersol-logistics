@@ -60,6 +60,8 @@ export function HeroScene() {
 
   return (
     <div ref={track} className={`relative ${trackCls}`}>
+      {/* Page-colour fade so the white hero text area melts into the scene (sits outside .keep-dark so it follows the theme). */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-20 h-32 bg-gradient-to-b from-surface via-surface/70 to-transparent sm:h-48" />
       <div ref={stage} className="keep-dark sticky top-[var(--header-h,4rem)] h-[calc(100svh-var(--header-h,4rem))] min-h-[560px] overflow-hidden bg-charcoal text-paper">
         <div aria-hidden className="absolute inset-0">
           {!ready && <HeroFallback day={day} />}
