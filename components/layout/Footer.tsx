@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeLink } from "./HomeLink";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
@@ -26,9 +27,9 @@ export async function Footer() {
         {/* Link columns */}
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
           <div>
-            <Link href="/" aria-label={`${s.companyName} home`} className="inline-block">
+            <HomeLink label={`${s.companyName} home`} className="inline-block">
               <Logo variant="full" tone="color-ondark" className="h-11 w-auto" />
-            </Link>
+            </HomeLink>
             <p className="mt-5 max-w-sm text-mute">
               {s.companyName} is a truck dispatch service for owner-operators and small fleets with their own authority, running the lower 48.
             </p>

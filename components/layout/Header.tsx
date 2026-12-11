@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeLink } from "./HomeLink";
 import { ThemedLogo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -13,9 +14,9 @@ export async function Header() {
   return (
     <header className="sticky top-0 z-50 tone-auto hairline-b bg-surface/85 text-body backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-surface">
       <Container className="flex h-[var(--header-h)] items-center justify-between gap-6">
-        <Link href="/" aria-label={`${s.companyName} home`} className="shrink-0">
+        <HomeLink label={`${s.companyName} home`} className="shrink-0">
           <ThemedLogo variant="full" className="h-9 w-auto" />
-        </Link>
+        </HomeLink>
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-8">
             {primaryNav.map((l) => (
