@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Section, SectionHeading } from "@/components/ui";
 import { DispatchFitForm, FitFocus, StartArea } from "@/components/fit";
+import { LazyMount } from "@/components/fit/LazyMount";
 import { getSettings, telHref } from "@/lib/settings";
 
 async function Form() {
@@ -17,9 +18,11 @@ export function DispatchFitIntro() {
       <SectionHeading id="fit-title" title="See if we fit your operation" intro="Dispatch Fit is a short seven-step form. Tell us about your equipment, lanes and home time, and we will tell you if we are the right match." />
       <div className="mt-8">
         <FitFocus>
-          <Suspense fallback={<StartArea />}>
-            <Form />
-          </Suspense>
+          <LazyMount fallback={<StartArea />}>
+            <Suspense fallback={<StartArea />}>
+              <Form />
+            </Suspense>
+          </LazyMount>
         </FitFocus>
       </div>
       <p className="mt-5 text-sm">
