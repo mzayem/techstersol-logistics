@@ -127,15 +127,16 @@ function Art({ slug }: { slug: Slug }) {
   }
 }
 
-export function EquipmentArt({ slug, caption, className }: { slug: Equipment["slug"]; caption?: string; className?: string }) {
+export function EquipmentArt({ slug, caption, className, tight }: { slug: Equipment["slug"]; caption?: string; className?: string; tight?: boolean }) {
   const gid = `eq-grid-${slug}`;
   const text = caption ?? CAPTIONS[slug];
   return (
-    <svg viewBox="0 0 800 360" role="img" aria-label={LABELS[slug]} className={`eq-art block h-auto w-full ${className ?? ""}`} style={{ background: EQ.panel }}>
+    <svg viewBox={tight ? "16 44 784 270" : "0 0 800 360"} role="img" aria-label={LABELS[slug]} className={`eq-art block h-auto w-full ${className ?? ""}`} style={{ background: EQ.panel }}>
       <Grid id={gid} />
       <Caption text={text} />
       <RoadLine />
       <ArtGroup>
+        <path className="eq-speed" opacity={0} d="M4 150H34M12 190H36M2 226H30" stroke={EQ.accent} />
         <Art slug={slug} />
       </ArtGroup>
     </svg>

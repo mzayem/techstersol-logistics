@@ -18,8 +18,9 @@ export function Accent({ d, fill, opacity }: { d: string; fill?: boolean; opacit
 
 export function Wheel({ cx, cy = WHEEL_Y, r = 26 }: { cx: number; cy?: number; r?: number }) {
   return (
-    <g>
+    <g className="eq-w">
       <circle cx={cx} cy={cy} r={r} pathLength={1} className="eq-d" />
+      <path d={[0, 90, 180, 270].map((a) => { const t = (a * Math.PI) / 180; return `M${(cx + Math.cos(t) * r * 0.46).toFixed(1)} ${(cy + Math.sin(t) * r * 0.46).toFixed(1)}L${(cx + Math.cos(t) * r * 0.72).toFixed(1)} ${(cy + Math.sin(t) * r * 0.72).toFixed(1)}`; }).join("")} pathLength={1} className="eq-d" opacity={0.6} />
       <circle cx={cx} cy={cy} r={r * 0.72} pathLength={1} className="eq-d" opacity={0.45} />
       <circle cx={cx} cy={cy} r={r * 0.46} pathLength={1} className="eq-d" />
       <circle cx={cx} cy={cy} r={3} fill={EQ.line} stroke="none" />
@@ -71,6 +72,9 @@ export function Tractor({ dx = 0, fifthWheel = false }: { dx?: number; fifthWhee
       <Draw d="M700 252V232H746" opacity={0.5} />
       <Draw d="M628 196H656" opacity={0.5} />
       <Draw d="M548 244H606V252" />
+      <g className="eq-puff" opacity={0} aria-hidden>
+        <circle cx={614} cy={54} r={4} /><circle cx={614} cy={54} r={4} style={{ animationDelay: "0.15s" }} /><circle cx={614} cy={54} r={4} style={{ animationDelay: "0.3s" }} />
+      </g>
       {fifthWheel && <Accent d="M536 244H612M560 244L574 232H590L604 244" />}
       <Wheel cx={580} />
       <Wheel cx={626} />
