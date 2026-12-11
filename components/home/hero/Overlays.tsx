@@ -39,7 +39,6 @@ function Hud({ status }: { status?: boolean }) {
 export function StaticCaptions() {
   return (
     <>
-      <div className="absolute left-0 top-0 p-5 sm:p-8"><Hud /></div>
       <ol className="absolute inset-x-0 bottom-0 grid gap-3 bg-gradient-to-t from-charcoal via-charcoal/85 to-transparent p-5 pt-16 sm:grid-cols-3 sm:gap-6 sm:p-8 sm:pt-20">
         {STEPS.map((s) => (
           <li key={s.n} className="border-t border-paper/20 pt-3">
@@ -76,7 +75,7 @@ export function ScrollOverlays({ progress }: { progress: Progress }) {
     const win = (p: number, a: number, b: number, c: number, d: number) => smooth(a, b, p) * (1 - smooth(c, d, p));
     const tick = (t: number) => {
       const p = progress.current;
-      fade(hudA.current, 1 - smooth(0.28, 0.34, p), 8);
+      fade(hudA.current, smooth(0.03, 0.07, p) * (1 - smooth(0.28, 0.34, p)), 8);
       fade(hudC.current, smooth(0.68, 0.74, p), 8);
       if (bar.current) bar.current.style.transform = `scaleX(${smooth(0.02, 0.3, p)})`;
       fade(caps.current[0], win(p, 0, 0.04, 0.28, 0.33), 24);
@@ -115,7 +114,7 @@ export function ScrollOverlays({ progress }: { progress: Progress }) {
   return (
     <>
       <div className="absolute left-0 top-0 p-5 sm:p-8">
-        <div ref={hudA}>
+        <div ref={hudA} style={{ opacity: 0, visibility: "hidden" }}>
           <Hud />
           <span className="mt-3 block h-px w-40 bg-paper/20"><span ref={bar} className="block h-px origin-left scale-x-0 bg-amber" /></span>
         </div>
@@ -137,7 +136,7 @@ export function ScrollOverlays({ progress }: { progress: Progress }) {
       <div ref={cue} className="absolute bottom-6 right-6 hidden font-mono text-xs uppercase tracking-widest text-paper/60 sm:block">Scroll to load ↓</div>
 
       <div ref={panel} className="absolute right-6 top-1/2 w-[min(380px,40vw)] -translate-y-1/2 border border-paper/20 bg-charcoal/85 p-5 sm:right-10" style={{ opacity: 0, visibility: "hidden" }}>
-        <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest">
+        <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest">
           <span className="flex items-center gap-2 text-paper"><span className="size-2 animate-pulse rounded-full bg-amber" />Live call</span>
           <span ref={timer} className="text-paper/70">00:00</span>
         </div>
@@ -149,16 +148,16 @@ export function ScrollOverlays({ progress }: { progress: Progress }) {
         <div className="mt-4 space-y-3 text-sm leading-snug" aria-hidden>
           {CALL.map((l, i) => (
             <p key={i} className="opacity-0">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-amber">{l.who}</span><br />
+              <span className="font-mono text-xs uppercase tracking-widest text-amber">{l.who}</span><br />
               <span ref={(el) => { lines.current[i] = el; }} className="text-paper" />
             </p>
           ))}
         </div>
         <ul className="sr-only">{CALL.map((l, i) => (<li key={i}>{l.who}: {l.text}</li>))}</ul>
-        <div ref={notif} className="mt-4 border border-green/60 bg-green/15 px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-paper" style={{ opacity: 0, visibility: "hidden" }}>
+        <div ref={notif} className="mt-4 border border-green/60 bg-green/15 px-3 py-2 font-mono text-xs uppercase tracking-widest text-paper" style={{ opacity: 0, visibility: "hidden" }}>
           Rate confirmation received - awaiting your approval
         </div>
-        <p className="mt-4 border-t border-paper/15 pt-3 font-mono text-[10px] uppercase tracking-widest text-paper/60">Illustrative example. Not a real call or transaction.</p>
+        <p className="mt-4 border-t border-paper/15 pt-3 font-mono text-xs uppercase tracking-widest text-paper/60">Illustrative example. Not a real call or transaction.</p>
       </div>
     </>
   );
