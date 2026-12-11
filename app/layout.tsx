@@ -9,6 +9,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { FitScroll } from "@/components/home/FitScroll";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { getSettings } from "@/lib/settings";
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </a>
           <Header />
           <main id="main" className="flex-1">
+            <FitScroll />
             {children}
           </main>
           <Footer />
