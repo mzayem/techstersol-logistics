@@ -21,6 +21,7 @@ export async function sendMail(opts: {
   replyTo?: string;
   mail: Rendered;
   fromName: string;
+  attachments?: { filename: string; content: Buffer; contentType: string }[];
 }): Promise<void> {
   const c = getMailConfig();
   await getTransport().sendMail({
@@ -30,5 +31,6 @@ export async function sendMail(opts: {
     subject: opts.mail.subject,
     html: opts.mail.html,
     text: opts.mail.text,
+    attachments: opts.attachments,
   });
 }

@@ -5,6 +5,7 @@ import { fitSubmissionSchema, CONSENT_VERSION } from "@/lib/schemas/dispatch-fit
 import { getSettings } from "@/lib/settings";
 import { carrierConfirmationEmail, leadNotificationEmail } from "@/lib/email/templates";
 import { notifyRecipients, sendMail } from "@/lib/email/send";
+import { renderProfilePdf } from "@/lib/email/card";
 import { rateLimited } from "@/lib/rate-limit";
 import type { ActionResult } from "./types";
 
@@ -38,10 +39,23 @@ export async function submitDispatchFit(input: unknown): Promise<ActionResult> {
   const now = new Date().toISOString();
   const settings = await getSettings();
 
+  // The profile card as a PDF with our logo. If rendering fails the emails still go out.
+  let attachments: { filename: string; content: Buffer; contentType: string }[] | undefined;
+  try {
+    attachments = [{
+      filename: "dispatch-profile.pdf",
+      content: await renderProfilePdf(lead, settings.companyName),
+      contentType: "application/pdf",
+    }];
+  } catch (e) {
+    console.error("[dispatch-fit] profile pdf failed:", e instanceof Error ? e.message : "unknown");
+  }
+
   try {
     await sendMail({
       to: notifyRecipients(settings),
       replyTo: lead.email,
+      attachments,
       fromName: `${settings.companyName} Dispatch Fit`,
       mail: leadNotificationEmail(lead, {
         submittedAt: now,
@@ -61,6 +75,7 @@ export async function submitDispatchFit(input: unknown): Promise<ActionResult> {
     await sendMail({
       to: lead.email,
       replyTo: settings.email,
+      attachments,
       fromName: settings.companyName,
       mail: carrierConfirmationEmail(lead, settings),
     });
