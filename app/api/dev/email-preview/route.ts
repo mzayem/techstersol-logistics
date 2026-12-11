@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { carrierConfirmationEmail, contactNotificationEmail, leadNotificationEmail, type LeadProfile } from "@/lib/email/templates";
+import { renderProfilePdf } from "@/lib/email/card";
 import { getSettings } from "@/lib/settings";
 
-/** Dev-only: GET /api/dev/email-preview?t=lead|contact|confirm[&format=text]. 404 in production. */
+/** Dev-only: GET /api/dev/email-preview?t=lead|contact|confirm|pdf[&format=text]. 404 in production. */
 const sample: LeadProfile = {
   equipment: ["Dry Van", "Reefer"],
   operation: "Fleet",
@@ -31,6 +32,10 @@ export async function GET(req: NextRequest) {
   if (process.env.NODE_ENV === "production") return new NextResponse("Not found", { status: 404 });
   const t = req.nextUrl.searchParams.get("t") ?? "lead";
   const settings = await getSettings();
+  if (t === "pdf") {
+    const pdf = await renderProfilePdf(sample, settings.companyName);
+    return new NextResponse(new Uint8Array(pdf), { headers: { "content-type": "application/pdf" } });
+  }
   const mail =
     t === "contact"
       ? contactNotificationEmail(
