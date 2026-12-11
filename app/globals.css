@@ -264,7 +264,7 @@ p { text-wrap: pretty; }
 .fit-eq-art figcaption, .fit-eq-art [data-caption], .fit-eq-art [data-grid] { display: none; }
 .fit-eq-badge { position: absolute; top: 0.5rem; right: 0.5rem; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: var(--color-amber); color: var(--color-ink); font-size: 0.7rem; line-height: 1; transform: scale(0); transition: transform 0.2s var(--ease-out-expo); }
 .fit-eq:has(:checked) .fit-eq-badge { transform: scale(1); }
-.fit-actions { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 2rem; padding: 1rem 0; background: linear-gradient(to top, var(--color-navy) 70%, transparent); }
+.fit-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 2rem; padding: 1rem 0; background: transparent; }
 .fit-map { border: 1px solid var(--color-line); background: rgb(11 15 20 / 0.5); padding: 1rem 1rem 0.75rem; }
 .fit-map-dots circle { fill: rgb(169 178 190 / 0.38); }
 .fit-map-cap { margin-top: 0.5rem; display: flex; justify-content: center; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--color-amber); overflow: hidden; }
