@@ -73,7 +73,7 @@ function Choice({
       <input type={type} value={value} className="peer sr-only" {...reg} />
       <span
         aria-hidden
-        className={`mt-0.5 grid size-5 shrink-0 place-items-center border border-paper/40 text-[11px] leading-none text-ink peer-checked:border-amber peer-checked:bg-amber peer-checked:before:content-['✓'] ${type === "radio" ? "rounded-full" : ""}`}
+        className={`mt-0.5 grid size-5 shrink-0 place-items-center border border-paper/40 text-xs leading-none text-ink peer-checked:border-amber peer-checked:bg-amber peer-checked:before:content-['✓'] ${type === "radio" ? "rounded-full" : ""}`}
       />
       <span>
         <span className="block font-semibold text-paper">{title}</span>
@@ -117,6 +117,7 @@ export function DispatchFitForm({
   const [status, setStatus] = useState<Status>("editing");
   const [serverMsg, setServerMsg] = useState<string>("");
   const hydrated = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const [touched, setTouched] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -209,6 +210,11 @@ export function DispatchFitForm({
     setTouched(true);
     setStep(n);
     track(n);
+    // Phones: bring the top of the form back into view when the step changes.
+    requestAnimationFrame(() => {
+      const el = formRef.current;
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
   function next() {
     if (validateStep(step)) goTo(Math.min(TOTAL, step + 1));
@@ -307,11 +313,11 @@ export function DispatchFitForm({
   const sending = status === "sending";
   return (
     <div className="fit-panel grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12 lg:p-10">
-      <form noValidate className="min-w-0" onSubmit={handleSubmit(onValid, onInvalid)} aria-label="Dispatch Fit form">
+      <form ref={formRef} noValidate className="min-w-0 scroll-mt-24" onSubmit={handleSubmit(onValid, onInvalid)} aria-label="Dispatch Fit form">
         <div className="mb-8">
-          <div className="flex items-center justify-between font-mono text-xs uppercase tracking-wider">
+          <div className="flex items-center justify-between gap-3 font-mono text-xs uppercase tracking-wider">
             <span className="text-amber">0{step} / 07 · {stepName}</span>
-            <span className="text-mute">About 2 minutes</span>
+            <span className="hidden shrink-0 text-mute sm:inline">About 2 minutes</span>
           </div>
           <div
             role="progressbar"
@@ -532,7 +538,7 @@ export function DispatchFitForm({
               {reviewRows(values).map((r) => (
                   <div key={r.key} className="flex items-start justify-between gap-4 border-t border-line py-3">
                     <div className="min-w-0">
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-mute">{r.label}</dt>
+                      <dt className="font-mono text-xs uppercase tracking-wider text-mute">{r.label}</dt>
                       <dd className="mt-1 break-words text-paper">{r.value}</dd>
                     </div>
                     <button type="button" onClick={() => goTo(r.step)} className="shrink-0 text-sm text-amber underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber">
