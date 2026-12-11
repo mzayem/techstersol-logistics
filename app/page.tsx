@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/ui";
+import { getSettings } from "@/lib/settings";
 import {
   Hero, WhoWeAre, Services, HotLanes, SpecSheet, HowItWorks,
   LanguageSection, WhyUs, DispatchFitIntro, FaqPreview,
@@ -12,9 +13,26 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function Home() {
+export default async function Home() {
+  const s = await getSettings();
+  const org = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: s.companyName,
+    url: s.siteUrl,
+    logo: `${s.siteUrl}/brand/logo-color.png`,
+    description: s.tagline,
+    email: s.email,
+    telephone: s.phone,
+    areaServed: "US",
+    parentOrganization: { "@type": "Organization", name: s.parentName },
+  };
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(org).replace(/</g, "\u003c") }}
+      />
       <Hero />
       <WhoWeAre />
       <Services />
