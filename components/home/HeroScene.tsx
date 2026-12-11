@@ -62,9 +62,9 @@ export function HeroScene() {
     <div ref={track} className={`relative ${trackCls}`}>
       <div ref={stage} className="keep-dark sticky top-[var(--header-h,4rem)] h-[calc(100svh-var(--header-h,4rem))] min-h-[560px] overflow-hidden bg-charcoal text-paper">
         <div aria-hidden className="absolute inset-0">
-          <HeroFallback day={day} />
+          {!ready && <HeroFallback day={day} />}
           {showCanvas && (
-            <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
+            <div className={`absolute inset-0 ${ready ? "opacity-100" : "opacity-0"}`}>
               <HeroCanvas day={day} progress={progress} active={active} onReady={() => setReady(true)} />
             </div>
           )}

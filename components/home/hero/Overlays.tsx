@@ -136,7 +136,7 @@ export function ScrollOverlays({ progress }: { progress: Progress }) {
 
       <div ref={cue} className="absolute bottom-6 right-6 hidden font-mono text-xs uppercase tracking-widest text-paper/60 sm:block">Scroll to load ↓</div>
 
-      <div ref={panel} className="absolute right-6 top-1/2 w-[min(380px,40vw)] -translate-y-1/2 border border-paper/20 bg-charcoal/55 p-5 backdrop-blur-md sm:right-10" style={{ opacity: 0, visibility: "hidden" }}>
+      <div ref={panel} className="absolute right-6 top-1/2 w-[min(380px,40vw)] -translate-y-1/2 border border-paper/20 bg-charcoal/85 p-5 sm:right-10" style={{ opacity: 0, visibility: "hidden" }}>
         <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest">
           <span className="flex items-center gap-2 text-paper"><span className="size-2 animate-pulse rounded-full bg-amber" />Live call</span>
           <span ref={timer} className="text-paper/70">00:00</span>

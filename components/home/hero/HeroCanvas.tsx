@@ -33,10 +33,10 @@ export default function HeroCanvas({ progress, active, onReady, day = false }: {
   return (
     <Canvas
       key={day ? "day" : "night"}
-      dpr={[1, 1.5]}
+      dpr={1}
       frameloop={active ? "always" : "never"}
       camera={{ fov: 38, near: 0.1, far: 420, position: [-13, 5, 12] }}
-      gl={{ antialias: true, powerPreference: "high-performance" }}
+      gl={{ antialias: true, powerPreference: "high-performance", stencil: false, depth: true }}
       onCreated={({ gl, scene }) => {
         gl.setClearColor(bg);
         scene.fog = new THREE.Fog(bg, 45, day ? 320 : 260);

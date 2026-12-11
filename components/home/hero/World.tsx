@@ -147,8 +147,8 @@ export function World({ day = false }: { day?: boolean }) {
         </group>
       ))}
       {/* distant skyline (parallax layers) */}
-      <Instances count={60} geometry={boxGeo} material={day ? cityDay : city} place={placeCity} />
-      {!day && <Instances count={140} geometry={boxGeo} material={windows} place={placeWin} />}
+      <Instances count={36} geometry={boxGeo} material={day ? cityDay : city} place={placeCity} />
+      {!day && <Instances count={70} geometry={boxGeo} material={windows} place={placeWin} />}
 
       {/* ---------- loading dock ---------- */}
       <mesh position={[-1.2, -0.05, 0]}><boxGeometry args={[50, 0.1, 36]} /><primitive object={concrete} attach="material" /></mesh>
