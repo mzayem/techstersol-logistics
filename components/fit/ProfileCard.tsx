@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/brand/Logo";
 import { regions, anywhereRegion } from "@/lib/regions";
 import { stateName, type FitFormValues } from "@/lib/schemas/dispatch-fit";
 import { US_DOTS, US_MAP_H, US_MAP_W, US_STATE_XY } from "@/lib/us-dot-map";
@@ -147,30 +148,88 @@ export function DispatchTicket({
   headerRight?: string;
 }) {
   const rows = rowsIn ?? summaryRows(values);
-  const seed = [values.company, values.name].map((x) => x?.trim()).filter(Boolean).join(" ");
+  const byKey = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  const name = values.name?.trim() ?? "";
+  const company = values.company?.trim() ?? "";
+  const seed = [company, name].filter(Boolean).join(" ");
+  const initials =
+    (name || company)
+      .split(/s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase())
+      .join("") || "TS";
+  const id = `TSL-${(hash(seed || "profile") % 100000).toString().padStart(5, "0")}`;
+  const eq = values.equipment ?? [];
+  const details: [string, string][] = [
+    ["Operation", byKey.operation],
+    ["Home base", byKey.base],
+    ["Home time", byKey.homeTime],
+    ["Authority", values.authorityStatus || EMPTY],
+  ];
   return (
-    <div className="fit-ticket">
-      <div className="flex items-center justify-between font-mono text-xs font-medium uppercase tracking-wider">
-        <span className="text-amber-ink">Dispatch profile</span>
-        <span className="text-ink-mute">{headerRight ?? `Step ${String(step ?? 1).padStart(2, "0")}`}</span>
+    <div className="fit-ticket !p-0">
+      <div className="flex items-center justify-between bg-navy px-5 py-3.5 text-paper">
+        <Logo variant="full" tone="color-ondark" className="h-6 w-auto" />
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber">
+          {headerRight ?? `Step ${String(step ?? 1).padStart(2, "0")} / 07`}
+        </span>
       </div>
-      <dl className="mt-3">
-        {rows.map((r) => {
-          const filled = r.value !== EMPTY;
-          return (
-            <div key={r.key} className="fit-trow">
-              <dt className="shrink-0 pt-0.5 font-mono text-[11px] uppercase tracking-wider text-ink-mute">{r.label}</dt>
-              <dd key={r.value} className={`min-w-0 break-words text-right text-sm ${filled ? "fit-fill font-semibold text-ink" : "text-ink-mute"}`}>
-                {r.value}
-              </dd>
+      <div className="h-1 bg-gradient-to-r from-amber via-amber/60 to-transparent" aria-hidden />
+
+      <div className="px-5 pb-1 pt-5">
+        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-mute">Carrier profile</p>
+        <div className="mt-3 flex items-center gap-4">
+          <div
+            aria-hidden
+            className="grid size-14 shrink-0 place-items-center rounded-full bg-navy font-display text-xl tracking-wide text-amber ring-2 ring-amber/70 ring-offset-2 ring-offset-paper"
+          >
+            {initials}
+          </div>
+          <div className="min-w-0">
+            <p key={name} className={`truncate font-display text-2xl uppercase leading-none ${name ? "fit-fill text-ink" : "text-ink-mute"}`}>
+              {name || "Your name"}
+            </p>
+            <p className="mt-1.5 truncate text-sm text-ink-mute">{company || "Your company"}</p>
+          </div>
+        </div>
+
+        <div className="mt-4">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-ink-mute">Equipment</p>
+          <ul className="mt-2 flex min-h-7 flex-wrap gap-1.5">
+            {eq.length ? (
+              eq.map((e) => (
+                <li key={e} className="fit-fill bg-navy px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-paper">
+                  {e}
+                </li>
+              ))
+            ) : (
+              <li className="border border-dashed border-ink/25 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-mute">Pick your rig</li>
+            )}
+          </ul>
+        </div>
+
+        <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-dashed border-ink/25 pt-4">
+          {details.map(([k, v]) => (
+            <div key={k} className="min-w-0">
+              <dt className="font-mono text-[10px] uppercase tracking-wider text-ink-mute">{k}</dt>
+              <dd key={v} className={`mt-0.5 break-words text-sm ${v && v !== EMPTY ? "fit-fill font-semibold text-ink" : "text-ink-mute"}`}>{v || EMPTY}</dd>
             </div>
-          );
-        })}
-      </dl>
-      <div className="fit-stub" aria-hidden>
-        <Barcode seed={seed} />
+          ))}
+        </dl>
+        <div className="mt-3 min-w-0">
+          <dt className="font-mono text-[10px] uppercase tracking-wider text-ink-mute">Lanes</dt>
+          <dd key={byKey.lanes} className={`mt-0.5 text-sm ${byKey.lanes !== EMPTY ? "fit-fill font-semibold text-ink" : "text-ink-mute"}`}>{byKey.lanes}</dd>
+        </div>
       </div>
-      <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-ink-mute">Techstersol Logistics</p>
+
+      <div className="fit-stub mx-5 mb-4" aria-hidden>
+        <Barcode seed={seed} />
+        <div className="mt-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-ink-mute">
+          <span>{id}</span>
+          <span>Techstersol Logistics</span>
+        </div>
+      </div>
     </div>
   );
 }

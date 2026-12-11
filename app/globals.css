@@ -273,7 +273,7 @@ p { text-wrap: pretty; }
 .fit-pop { transform-box: fill-box; transform-origin: center; animation: fit-fade 0.5s ease-out both; }
 .fit-pulse { transform-box: fill-box; transform-origin: center; animation: fit-ping 2s ease-out infinite; }
 .fit-ticket {
-  --notch: 74%; position: relative; background: var(--color-paper); color: var(--color-ink); padding: 1.25rem 1.25rem 1rem;
+  --notch: calc(100% - 4.4rem); position: relative; background: var(--color-paper); color: var(--color-ink); padding: 1.25rem 1.25rem 1rem;
   -webkit-mask: radial-gradient(circle 10px at 0 var(--notch), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% var(--notch), #0000 98%, #000) right / 51% 100% no-repeat;
   mask: radial-gradient(circle 10px at 0 var(--notch), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% var(--notch), #0000 98%, #000) right / 51% 100% no-repeat;
 }
