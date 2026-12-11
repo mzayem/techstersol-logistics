@@ -28,11 +28,13 @@ export function HeroScene() {
   useEffect(() => {
     if (mode !== "full" || !track.current) return;
     const el = track.current;
-    const a = new IntersectionObserver(([e]) => { if (e.isIntersecting) setNear(true); }, { rootMargin: "900px 0px" });
+    // Load the 3D scene on the first sign of interaction (the scene is scroll-driven anyway) so first load stays fast.
+    const go = () => setNear(true);
+    const evs = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"] as const;
+    evs.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
     const b = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: "120px 0px" });
-    a.observe(el);
     b.observe(el);
-    return () => { a.disconnect(); b.disconnect(); };
+    return () => { evs.forEach((e) => window.removeEventListener(e, go)); b.disconnect(); };
   }, [mode]);
 
   useEffect(() => {
