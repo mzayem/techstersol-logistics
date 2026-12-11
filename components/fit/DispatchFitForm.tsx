@@ -27,7 +27,7 @@ import {
 import { regionOptions } from "@/lib/regions";
 import { submitDispatchFit } from "@/app/actions/dispatch-fit";
 import { Button } from "@/components/ui";
-import { EquipmentArt } from "@/components/shared/EquipmentArt";
+import { TruckArt, TruckArtStyles } from "./TruckArt";
 import { equipment as equipmentList } from "@/lib/equipment";
 import { ProfileCard, DispatchTicket, summaryRows, EMPTY } from "./ProfileCard";
 import { fitSteps } from "./steps";
@@ -84,9 +84,10 @@ function Choice({
 }
 
 function EquipmentCard({
-  value, spec, reg,
+  value, spec, reg, checked,
 }: {
   value: string;
+  checked: boolean;
   spec: string;
   reg: React.InputHTMLAttributes<HTMLInputElement> & { ref?: React.Ref<HTMLInputElement> };
 }) {
@@ -95,8 +96,8 @@ function EquipmentCard({
     <label className="fit-eq">
       <input type="checkbox" value={value} className="sr-only" {...reg} />
       <span aria-hidden className="fit-eq-badge">✓</span>
-      <span aria-hidden className="fit-eq-art">
-        {slug && <EquipmentArt slug={slug} caption="" />}
+      <span aria-hidden className="fit-eq-art" style={{ aspectRatio: "auto" }}>
+        {slug && <TruckArt slug={slug} checked={checked} />}
       </span>
       <span className="block font-display text-lg uppercase leading-tight text-paper">{value}</span>
       <span className="block text-xs leading-snug text-mute">{spec}</span>
@@ -329,9 +330,10 @@ export function DispatchFitForm({
             <legend className="sr-only">Equipment</legend>
             <h2 ref={headingRef} tabIndex={-1} className="font-display text-4xl uppercase leading-none outline-none sm:text-5xl">What do you run?</h2>
             <p className="mt-2 text-mute">Pick every type you run or want to run. Choose at least one.</p>
-            <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3">
+            <TruckArtStyles />
+            <div className="mt-6 grid grid-cols-2 gap-3">
               {equipmentOptions.map((o) => (
-                <EquipmentCard key={o} value={o} spec={equipmentSpecs[o]} reg={register("equipment")} />
+                <EquipmentCard key={o} value={o} spec={equipmentSpecs[o]} reg={register("equipment")} checked={(values.equipment ?? []).includes(o)} />
               ))}
             </div>
             <Err id="s1-err" msg={e("equipment")} />
