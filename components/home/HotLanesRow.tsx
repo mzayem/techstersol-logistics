@@ -15,11 +15,11 @@ export function BackFace({ lane, onClose }: { lane: LaneView; onClose: () => voi
       <p className="min-w-0 flex-1 text-mute">Typical freight: {lane.typicalFreight}</p>
       <Link
         href={`/dispatch-fit?equipment=${lane.equipment}`}
-        className="bg-amber px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink hover:bg-amber-soft"
+        className="inline-flex min-h-11 items-center bg-amber px-4 font-mono text-xs font-bold uppercase tracking-wider text-ink hover:bg-amber-soft"
       >
         Put this rig to work
       </Link>
-      <button type="button" onClick={onClose} className="font-mono text-xs uppercase tracking-wider text-mute underline hover:text-paper">
+      <button type="button" onClick={onClose} className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wider text-mute underline hover:text-paper">
         Back to lane
       </button>
     </div>

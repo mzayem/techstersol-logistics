@@ -35,7 +35,7 @@ export async function Footer() {
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {["No forced dispatch", "Direct broker setup", "Paperwork handled"].map((c) => (
-                <li key={c} className="border border-white/15 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-mute">
+                <li key={c} className="border border-white/15 px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-mute">
                   {c}
                 </li>
               ))}
@@ -82,7 +82,7 @@ export async function Footer() {
                 </li>
               )}
             </ul>
-            <p className="mb-2 mt-6 font-mono text-[0.65rem] uppercase tracking-wider text-mute">We speak</p>
+            <p className="mb-2 mt-6 font-mono text-xs uppercase tracking-wider text-mute">We speak</p>
             <ul className="flex flex-wrap gap-2">
               {languages.map((l) => (
                 <li key={l.code} className="bg-white/5 px-2.5 py-1 text-sm">{l.name}</li>

@@ -9,7 +9,7 @@ const variants: Record<Variant, string> = {
   primary: "min-h-12 bg-amber px-6 text-ink hover:bg-amber-soft",
   ghost:
     "min-h-12 border border-paper/30 px-6 text-paper hover:border-amber hover:text-amber lt:border-ink/30 lt:text-ink lt:hover:border-ink lt:hover:text-amber-ink",
-  link: "text-amber underline-offset-4 hover:underline lt:text-amber-ink",
+  link: "min-h-11 text-amber underline-offset-4 hover:underline lt:text-amber-ink",
 };
 
 type Common = { variant?: Variant; className?: string; children: React.ReactNode };
