@@ -12,7 +12,7 @@ export function BackFace({ lane, onClose }: { lane: LaneView; onClose: () => voi
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2 text-sm">
       <p className="font-mono text-xs uppercase tracking-wider text-amber">{lane.specLine}</p>
-      <p className="min-w-0 flex-1 text-mute">Typical freight: {lane.typicalFreight}</p>
+      <p className="min-w-[14rem] flex-1 text-mute">Typical freight: {lane.typicalFreight}</p>
       <Link
         href={`/dispatch-fit?equipment=${lane.equipment}`}
         className="inline-flex min-h-11 items-center bg-amber px-4 font-mono text-xs font-bold uppercase tracking-wider text-ink hover:bg-amber-soft"

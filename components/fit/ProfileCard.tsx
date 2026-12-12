@@ -166,9 +166,9 @@ export function DispatchTicket({
   ].filter(([k, v]) => !(final && k === "Authority" && (!v || v === EMPTY))) as [string, string][];
   return (
     <div className="fit-ticket !p-0">
-      <div className="flex items-center justify-between bg-navy px-5 py-3.5 text-paper">
+      <div className="flex items-center justify-between gap-2 bg-navy px-4 py-3.5 text-paper sm:px-5">
         <Logo variant="full" tone="color-ondark" className="h-6 w-auto" />
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-amber">
+        <span className="whitespace-nowrap font-mono text-[0.7rem] uppercase text-amber sm:text-xs sm:tracking-[0.2em]">
           {headerRight ?? `Step ${String(step ?? 1).padStart(2, "0")} / 07`}
         </span>
       </div>
