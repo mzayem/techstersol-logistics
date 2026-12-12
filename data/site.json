@@ -2,10 +2,9 @@
   "companyName": "Techstersol Logistics",
   "parentName": "Techstersol",
   "tagline": "Truck dispatch for owner-operators and small fleets",
-  "email": "info@logistics.techstersol.com",
+  "email": "logistics@techstersol.com",
   "notificationRecipients": [
-    "logistics@techstersol.com",
-    "info@logistics.techstersol.com"
+    "logistics@techstersol.com"
   ],
   "phone": "+1 (555) 010-0199",
   "phoneIsPlaceholder": true,
