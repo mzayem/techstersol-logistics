@@ -18,7 +18,7 @@ const TOTAL = CALL.reduce((n, l) => n + l.text.length, 0);
 
 function Hud({ status }: { status?: boolean }) {
   return (
-    <div className="font-mono text-xs uppercase leading-6 tracking-widest text-paper/80 sm:text-sm">
+    <div className="w-max bg-charcoal/75 px-3 py-2 font-mono text-xs uppercase leading-6 tracking-widest text-paper/90 sm:text-sm">
       {status ? (
         <>
           <p className="text-amber">Load status: in transit</p>
@@ -121,13 +121,13 @@ export function ScrollOverlays({ progress }: { progress: Progress }) {
         <div ref={hudC} className="absolute w-max whitespace-nowrap left-5 top-5 sm:left-8 sm:top-8" style={{ opacity: 0, visibility: "hidden" }}><Hud status /></div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-charcoal/90 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%] bg-gradient-to-t from-charcoal/90 to-transparent md:h-1/2" />
       <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
         <div className="relative h-24 sm:h-36">
           {STEPS.map((s, i) => (
             <div key={s.n} ref={(el) => { caps.current[i] = el; }} className="absolute inset-x-0 bottom-0" style={{ opacity: i ? 0 : 1, visibility: i ? "hidden" : "visible" }}>
               <p className="font-mono text-sm tracking-widest text-amber">{s.n} —</p>
-              <p className="mt-1 max-w-3xl font-display text-4xl uppercase leading-[0.95] text-paper sm:text-6xl lg:text-7xl">{s.title}</p>
+              <p className="mt-1 max-w-3xl font-display text-3xl uppercase leading-[0.95] text-paper sm:text-6xl lg:text-7xl">{s.title}</p>
             </div>
           ))}
         </div>
@@ -135,17 +135,17 @@ export function ScrollOverlays({ progress }: { progress: Progress }) {
 
       <div ref={cue} className="absolute bottom-6 right-6 hidden font-mono text-xs uppercase tracking-widest text-paper/60 sm:block">Scroll to load ↓</div>
 
-      <div ref={panel} className="absolute right-6 top-1/2 w-[min(380px,40vw)] -translate-y-1/2 border border-paper/20 bg-charcoal/85 p-5 sm:right-10" style={{ opacity: 0, visibility: "hidden" }}>
+      <div ref={panel} className="absolute inset-x-3 top-3 border border-paper/20 bg-charcoal/90 p-4 md:inset-x-auto md:right-10 md:top-1/2 md:w-[min(380px,40vw)] md:-translate-y-1/2 md:p-5" style={{ opacity: 0, visibility: "hidden" }}>
         <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest">
           <span className="flex items-center gap-2 text-paper"><span className="size-2 animate-pulse rounded-full bg-amber" />Live call</span>
           <span ref={timer} className="text-paper/70">00:00</span>
         </div>
-        <div className="mt-4 flex h-10 items-center gap-[3px]" aria-hidden>
+        <div className="mt-4 hidden h-10 items-center gap-[3px] md:flex" aria-hidden>
           {Array.from({ length: 36 }).map((_, i) => (
             <span key={i} ref={(el) => { bars.current[i] = el; }} className="h-full w-[3px] origin-center bg-amber/80" style={{ transform: "scaleY(.15)" }} />
           ))}
         </div>
-        <div className="mt-4 space-y-3 text-sm leading-snug" aria-hidden>
+        <div className="mt-3 space-y-2 text-sm leading-snug md:mt-4 md:space-y-3" aria-hidden>
           {CALL.map((l, i) => (
             <p key={i} className="opacity-0">
               <span className="font-mono text-xs uppercase tracking-widest text-amber">{l.who}</span><br />
