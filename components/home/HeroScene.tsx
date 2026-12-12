@@ -103,7 +103,7 @@ export function HeroScene() {
             </div>
           )}
         </div>
-        {mode === "full" || mode === "mobile" ? <ScrollOverlays progress={progress} /> : <StaticCaptions />}
+        {mode === "full" || mode === "mobile" ? <ScrollOverlays progress={progress} active={active} /> : <StaticCaptions />}
       </div>
     </div>
   );

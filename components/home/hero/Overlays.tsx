@@ -52,7 +52,7 @@ export function StaticCaptions() {
 }
 
 /** Scroll-reactive HUD / captions / glass dispatch panel. DOM-driven, no re-renders. */
-export function ScrollOverlays({ progress }: { progress: Progress }) {
+export function ScrollOverlays({ progress, active }: { progress: Progress; active: boolean }) {
   const hudA = useRef<HTMLDivElement>(null);
   const hudC = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
@@ -65,6 +65,8 @@ export function ScrollOverlays({ progress }: { progress: Progress }) {
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
+    // Stop redrawing once the hero is off screen.
+    if (!active) return;
     let raf = 0;
     const fade = (el: HTMLElement | null, o: number, y = 0) => {
       if (!el) return;
@@ -109,7 +111,7 @@ export function ScrollOverlays({ progress }: { progress: Progress }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [progress]);
+  }, [progress, active]);
 
   return (
     <>
