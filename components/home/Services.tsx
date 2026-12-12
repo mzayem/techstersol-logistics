@@ -14,7 +14,7 @@ export function Services() {
               <div className="-mx-6 -mt-6 mb-5 overflow-hidden sm:-mx-8 sm:-mt-8"><EquipmentArt slug={e.slug} tight caption=" " /></div>
               <p className="mile-label">{e.number}</p>
               <h3 className="mt-3 font-display text-3xl uppercase">
-                <Link href={`/services/${e.slug}`} className="after:absolute after:inset-0 hover:text-amber-ink">{e.name}</Link>
+                <Link prefetch href={`/services/${e.slug}`} className="after:absolute after:inset-0 hover:text-amber-ink">{e.name}</Link>
               </h3>
               <p className="mt-1 font-mono text-xs uppercase tracking-wider text-ink-mute">{e.shortSpec}</p>
               <p className="mt-4 text-ink-mute">{e.description}</p>

@@ -75,7 +75,7 @@ export function SpecTabs({ items, disclaimer }: { items: Item[]; disclaimer: str
         <p className="mt-4 text-sm italic text-mute">{disclaimer}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button href={`/dispatch-fit?equipment=${e.slug}`}>Put this rig to work</Button>
-          <Link href={`/services/${e.slug}`} className="text-accent-text underline-offset-4 hover:underline">
+          <Link prefetch href={`/services/${e.slug}`} className="text-accent-text underline-offset-4 hover:underline">
             {e.name} details
           </Link>
         </div>

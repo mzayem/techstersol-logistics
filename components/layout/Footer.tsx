@@ -46,7 +46,7 @@ export async function Footer() {
             <MileLabel className="mb-5">Services</MileLabel>
             <ul className="space-y-3">
               {equipment.map((e) => (
-                <li key={e.slug}><Link className={link} href={`/services/${e.slug}`}>{e.name}</Link></li>
+                <li key={e.slug}><Link prefetch className={link} href={`/services/${e.slug}`}>{e.name}</Link></li>
               ))}
             </ul>
           </nav>

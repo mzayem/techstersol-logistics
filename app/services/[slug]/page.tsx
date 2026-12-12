@@ -11,6 +11,10 @@ import { getSettings } from "@/lib/settings";
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Every slug is prerendered and service links use `prefetch`, so navigation is already instant.
+// A Suspense wrapper would satisfy the validator but turn unknown slugs into soft 404s.
+export const instant = false;
+
 export function generateStaticParams() {
   return equipment.map((e) => ({ slug: e.slug }));
 }

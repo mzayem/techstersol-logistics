@@ -71,7 +71,7 @@ export function SpecTabs({ items }: { items: SpecTabItem[] }) {
           </dl>
           <div className="mt-6 flex flex-wrap items-center gap-6">
             <Button href={`/dispatch-fit?equipment=${cur.slug}`}>Put this rig to work</Button>
-            <Button href={`/services/${cur.slug}`} variant="link">{cur.name} details</Button>
+            <Button prefetch href={`/services/${cur.slug}`} variant="link">{cur.name} details</Button>
           </div>
         </div>
       </div>
