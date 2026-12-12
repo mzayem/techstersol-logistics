@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
   // ?real=contact runs the real contact server action (validation + notification to all recipients).
   if (req.nextUrl.searchParams.get("real") === "contact") {
     const res = await submitContact({
-      name: "Test Carrier", company: "Test Freight LLC", email: to, phone: "(555) 010-0123",
+      name: "Test Carrier", company: "Test Freight LLC", email: to[0], phone: "(555) 010-0123",
       equipment: "Dry Van", mcOrUsdot: "MC-000000", contactMethod: "Email",
       message: "TEST message sent through the real contact form action. Please ignore.", smsConsent: false, website: "",
     });

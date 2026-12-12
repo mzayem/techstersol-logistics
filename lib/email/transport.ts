@@ -21,12 +21,15 @@ export type MailConfig = {
   password: string;
   host: string;
   port: number;
-  adminNotify: string;
+  adminNotify: string[];
 };
 
 export function getMailConfig(): MailConfig {
   const missing = REQUIRED.filter((k) => !process.env[k]?.trim());
   if (missing.length) throw new EmailConfigError([...missing]);
+  // One address or several, separated by commas (semicolons also work).
+  const adminNotify = process.env.ADMIN_NOTIFY_EMAIL!.split(/[,;]/).map((a) => a.trim()).filter(Boolean);
+  if (!adminNotify.length) throw new EmailConfigError(["ADMIN_NOTIFY_EMAIL"]);
   const port = Number(process.env.EMAIL_SMTP_PORT);
   if (!Number.isInteger(port) || port <= 0) throw new EmailConfigError(["EMAIL_SMTP_PORT (not a number)"]);
   return {
@@ -34,7 +37,7 @@ export function getMailConfig(): MailConfig {
     password: process.env.EMAIL_PASSWORD!,
     host: process.env.EMAIL_SMTP_HOST!.trim(),
     port,
-    adminNotify: process.env.ADMIN_NOTIFY_EMAIL!.trim(),
+    adminNotify,
   };
 }
 
