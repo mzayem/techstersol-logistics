@@ -27,8 +27,8 @@ export function WhyUs() {
       </ul>
       <h3 className="mt-16 font-display text-3xl uppercase">Dispatching alone vs. with Techstersol Logistics</h3>
       <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[40rem] border-collapse text-left">
-          <thead>
+        <table className="w-full border-collapse text-left">
+          <thead className="max-sm:sr-only">
             <tr className="hairline-b">
               <td className="p-4"><span className="sr-only">Topic</span></td>
               <th scope="col" className="p-4 font-mono text-xs uppercase tracking-wider text-mute">Dispatching alone</th>
@@ -37,10 +37,10 @@ export function WhyUs() {
           </thead>
           <tbody>
             {rows.map(([a, b, c]) => (
-              <tr key={a} className="hairline-b align-top">
-                <th scope="row" className="p-4 font-semibold">{a}</th>
-                <td className="p-4 text-mute">{b}</td>
-                <td className="p-4">{c}</td>
+              <tr key={a} className="hairline-b align-top max-sm:block max-sm:py-4">
+                <th scope="row" className="p-4 font-semibold max-sm:block max-sm:p-0">{a}</th>
+                <td className="p-4 text-mute max-sm:block max-sm:px-0 max-sm:pb-0 max-sm:pt-2"><span className="block font-mono text-xs uppercase tracking-wider  sm:hidden">Alone</span>{b}</td>
+                <td className="p-4 max-sm:block max-sm:px-0 max-sm:pb-0 max-sm:pt-2"><span className="block font-mono text-xs uppercase tracking-wider text-accent-text sm:hidden">With us</span>{c}</td>
               </tr>
             ))}
           </tbody>
