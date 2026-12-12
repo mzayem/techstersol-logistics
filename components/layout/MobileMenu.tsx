@@ -75,7 +75,8 @@ export function MobileMenu({
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-50 flex flex-col bg-surface px-5 pb-8 pt-[calc(var(--header-h)+1rem)]"
+          // Anchored to the header, not the viewport: its backdrop blur would trap a fixed child in the 64px bar.
+          className="absolute inset-x-0 top-full z-50 flex h-[calc(100dvh-var(--header-h))] flex-col overflow-y-auto overscroll-contain bg-surface px-5 pb-8 pt-2"
         >
           <nav aria-label="Mobile">
             <ul className="flex flex-col">
