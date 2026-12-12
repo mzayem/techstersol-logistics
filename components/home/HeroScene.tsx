@@ -3,24 +3,27 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { HeroFallback } from "./hero/HeroFallback";
+import { MobileStory } from "./hero/MobileStory";
 import { ScrollOverlays, StaticCaptions } from "./hero/Overlays";
 import { useHeroMode } from "./hero/useHeroMode";
-import type { Progress } from "./hero/timeline";
+import { clamp01 } from "./hero/timeline";
 
 const HeroCanvas = dynamic(() => import("./hero/HeroCanvas"), { ssr: false });
 
 /**
  * Pinned, scroll-driven "Load. Negotiate. Roll." stage.
  * Desktop with WebGL: lazy R3F scene scrubbed by GSAP ScrollTrigger.
- * Otherwise (reduced motion, < 768px, no WebGL): animated SVG/CSS truck.
+ * Phones: the same three steps as a flat SVG story, scrubbed by native scroll.
+ * Otherwise (reduced motion, no WebGL, very short screens): animated SVG/CSS truck.
  */
 export function HeroScene() {
   const mode = useHeroMode();
   const { resolvedTheme } = useTheme();
-  const day = resolvedTheme !== "dark";
+  // The theme is unknown during hydration ("pending"), so match the server render (day) until then.
+  const day = mode === "pending" || resolvedTheme !== "dark";
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const [progress] = useState<Progress>(() => ({ current: 0 }));
+  const progress = useRef(0);
   const [near, setNear] = useState(false);
   const [active, setActive] = useState(false);
   const [ready, setReady] = useState(false);
@@ -56,8 +59,35 @@ export function HeroScene() {
     return () => { cancelled = true; cleanup(); progress.current = 0; };
   }, [mode, progress]);
 
-  const trackCls =
-    mode === "full" ? "h-[420vh]" : mode === "static" ? "" : "md:h-[420vh] motion-reduce:md:h-auto";
+  useEffect(() => {
+    const el = track.current;
+    if (mode !== "mobile" || !el) return;
+    const update = () => {
+      const pin = stage.current;
+      if (!pin) return;
+      const top = parseFloat(getComputedStyle(pin).top) || 0;
+      const distance = el.offsetHeight - pin.offsetHeight;
+      progress.current = distance > 0 ? clamp01((top - el.getBoundingClientRect().top) / distance) : 0;
+    };
+    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: "120px 0px" });
+    io.observe(el);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      progress.current = 0;
+    };
+  }, [mode, progress]);
+
+  const trackCls = {
+    pending: "h-[300svh] motion-reduce:h-auto md:h-[420vh]",
+    full: "h-[420vh]",
+    mobile: "h-[300svh]",
+    static: "",
+  }[mode];
   const showCanvas = mode === "full" && near;
 
   return (
@@ -66,14 +96,14 @@ export function HeroScene() {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-20 h-32 bg-gradient-to-b from-surface via-surface/70 to-transparent sm:h-48" />
       <div ref={stage} className="keep-dark sticky top-[var(--header-h,4rem)] h-[calc(100svh-var(--header-h,4rem))] min-h-[560px] overflow-hidden bg-charcoal text-paper">
         <div aria-hidden className="absolute inset-0">
-          {!ready && <HeroFallback day={day} />}
+          {mode === "mobile" ? <MobileStory progress={progress} active={active} day={day} /> : !ready && <HeroFallback day={day} />}
           {showCanvas && (
             <div className={`absolute inset-0 ${ready ? "opacity-100" : "opacity-0"}`}>
               <HeroCanvas day={day} progress={progress} active={active} onReady={() => setReady(true)} />
             </div>
           )}
         </div>
-        {mode === "full" ? <ScrollOverlays progress={progress} /> : <StaticCaptions />}
+        {mode === "full" || mode === "mobile" ? <ScrollOverlays progress={progress} /> : <StaticCaptions />}
       </div>
     </div>
   );
