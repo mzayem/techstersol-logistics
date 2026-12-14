@@ -10,7 +10,7 @@ Marketing site for **Techstersol Logistics**, US truck dispatch for owner-operat
 
 ## 2. Company details (settings seed)
 
-Company: Techstersol Logistics ("A Techstersol company" in footer). Domain: logistics.techstersol.com. Public email: info@logistics.techstersol.com (header, footer, contact, CTAs, mailto, carrier reply-to). Dispatch team email: logistics@techstersol.com. Phone `+1 (555) 010-0199` PLACEHOLDER. Address PLACEHOLDER (empty/hidden). MC/USDOT empty. Languages: English, Punjabi, Hindi, Urdu. Hours: PLACEHOLDER e.g. Mon–Sat, 7 AM–7 PM Central. Fee undecided.
+Company: Techstersol Logistics ("A Techstersol company" in footer). Domain: logistics.techstersol.com. Public email: info@logistics.techstersol.com (header, footer, contact, CTAs, mailto, carrier reply-to). Dispatch team email: logistics@techstersol.com. Phone `+1 ‪(602) 529-1924‬` PLACEHOLDER. Address PLACEHOLDER (empty/hidden). MC/USDOT empty. Languages: English, Punjabi, Hindi, Urdu. Hours: PLACEHOLDER e.g. Mon–Sat, 7 AM–7 PM Central. Fee undecided.
 
 - All in ONE settings record (DB later, editable in /admin). Notification recipients (both emails) is an admin setting.
 - `phoneIsPlaceholder=true`: show number, dev console warning, yellow "Placeholder data in use" banner in /admin only. `tel:` links come from the setting.
