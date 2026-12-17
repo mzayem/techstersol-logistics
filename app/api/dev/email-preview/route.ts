@@ -20,7 +20,7 @@ const sample: LeadProfile = {
   notes: "No NYC deliveries.\nNeed to be home Thursday nights.",
   name: "Sample Carrier",
   company: "Sample Freight LLC",
-  phone: "(555) 010-0123",
+  phone: "(214) 506-0853",
   email: "sample@example.com",
   mcOrUsdot: "MC-123456",
   contactMethod: "Phone call",

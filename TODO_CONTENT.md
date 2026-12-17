@@ -1,6 +1,6 @@
 # Content TODO (placeholders currently in use)
 
-- [ ] Phone: `+1 ‪(602) 529-1924‬` is a placeholder (`phoneIsPlaceholder: true` in lib/settings.ts).
+- [x] Phone: `+1 (214) 506-0853` (data/site.json).
 - [ ] Mailing address: empty, hidden everywhere until supplied.
 - [ ] Office hours: placeholder text.
 - [ ] MC and USDOT numbers: empty, hidden until supplied.

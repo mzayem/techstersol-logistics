@@ -1507,7 +1507,7 @@ every load.
 - **Errors:**
   - Name: Enter your name.
 
-  - Phone: Enter a valid US phone number, like (555) 123-4567.
+  - Phone: Enter a valid US phone number.
 
   - Email: Enter a valid email address, like name@example.com.
 
@@ -1714,7 +1714,7 @@ under 90 days” in step 2.
 
   - Email: Enter a valid email address, like name@example.com.
 
-  - Phone: Enter a valid US phone number, like (555) 123-4567.
+  - Phone: Enter a valid US phone number.
 
   - Message: Tell us how we can help.
 

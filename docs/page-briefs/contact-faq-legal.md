@@ -14,7 +14,7 @@ Placeholders: [Company] = Techstersol Logistics; {phone} {email} {address} from 
 - Privacy note: We use your details only to reply to you. See our Privacy Policy. (link /privacy-policy)
 - Success: Message sent. Thanks. Our team will reply within one business day.
 - Error: We couldn’t send your message. Please try again, or contact us at {phone} or {email}.
-- Validation: Name: Enter your name. · Email: Enter a valid email address, like name@example.com. · Phone: Enter a valid US phone number, like (555) 123-4567. · Message: Tell us how we can help. · Contact method (phone/text chosen, phone empty): Add a phone number so we can reach you that way.
+- Validation: Name: Enter your name. · Email: Enter a valid email address, like name@example.com. · Phone: Enter a valid US phone number. · Message: Tell us how we can help. · Contact method (phone/text chosen, phone empty): Add a phone number so we can reach you that way.
 - Gap: source has no SMS consent checkbox on contact form but privacy policy says consent comes from both forms (C15). Proposed: add the same consent wording as Dispatch Fit when "Text message" is chosen.
 
 ## /faq

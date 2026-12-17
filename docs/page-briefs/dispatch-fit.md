@@ -33,7 +33,7 @@ Same form component is embedded on Home section 9. Placeholders: [Company] = Tec
 | 5 | | | Anything else your dispatcher should know? | textarea | No | placeholder: e.g. No NYC deliveries. Need to be home Thursday nights. Reefer pre-cool is fine. | — |
 | 6 | 06 / 07 · Contact | How do we reach you? / A dispatcher will use this to follow up. We don’t share it for marketing. | Your name | text | Yes | — | Enter your name. |
 | 6 | | | Company | text | No | — | — |
-| 6 | | | Phone | phone | Yes | US format | Enter a valid US phone number, like (555) 123-4567. |
+| 6 | | | Phone | phone | Yes | US format | Enter a valid US phone number. |
 | 6 | | | Email | email | Yes | — | Enter a valid email address, like name@example.com. |
 | 6 | | | MC or USDOT number | text | No | placeholder e.g. MC-123456 | — |
 | 6 | | | Preferred contact method | single | Yes | Phone call · Text message · Email | Choose how you want us to reach you. |

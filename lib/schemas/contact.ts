@@ -24,7 +24,7 @@ export const contactSchema = z
     phone: z
       .string()
       .trim()
-      .regex(usPhone, "Enter a valid US phone number, like (555) 123-4567."),
+      .regex(usPhone, "Enter a valid US phone number."),
     equipment: z.union([z.enum(contactEquipmentOptions), z.literal("")]).optional(),
     mcOrUsdot: z.string().trim().optional(),
     contactMethod: z.union([z.enum(contactMethodOptions), z.literal("")]).optional(),

@@ -113,7 +113,7 @@ const step5Shape = {
 const step6Shape = {
   name: z.string().trim().min(1, "Enter your name.").max(120),
   company: optText(120),
-  phone: z.string().trim().regex(usPhone, "Enter a valid US phone number, like (555) 123-4567."),
+  phone: z.string().trim().regex(usPhone, "Enter a valid US phone number."),
   email: z
     .string()
     .trim()
