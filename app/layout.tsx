@@ -11,6 +11,7 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { FitScroll } from "@/components/home/FitScroll";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { Preloader } from "@/components/layout/Preloader";
 import { getSettings } from "@/lib/settings";
 
 const display = Barlow_Condensed({
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${fonts} h-full`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col">
         <ThemeProvider>
+          <Preloader />
           <a href="#main" className="skip-link">
             Skip to content
           </a>

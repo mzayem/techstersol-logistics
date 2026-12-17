@@ -285,3 +285,9 @@ h2[tabindex="-1"]:focus-visible { outline: none; }
 @keyframes fit-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fit-ping { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
 @keyframes fit-slide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ===== Preloader (logo cutout reveal) ===== */
+/* The second animation is a failsafe: clears the overlay if scripts never run. */
+.preloader { position: fixed; inset: 0; z-index: 200; animation: preloader-hide 0s 6s forwards; }
+@keyframes preloader-hide { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .preloader { display: none; } }
