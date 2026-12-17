@@ -290,4 +290,10 @@ h2[tabindex="-1"]:focus-visible { outline: none; }
 /* The second animation is a failsafe: clears the overlay if scripts never run. */
 .preloader { position: fixed; inset: 0; z-index: 200; animation: preloader-hide 0s 6s forwards; }
 @keyframes preloader-hide { to { visibility: hidden; } }
+.preloader-lockup { position: absolute; left: 50%; top: 50%; width: min(462px, 86%); aspect-ratio: 770 / 124; transform: translate(-50%, -50%); }
+/* Reveal: the truck fades in, then the name comes out from behind it. */
+.preloader-truck { animation: preloader-truck 0.25s var(--ease-out-expo) both; }
+.preloader-word { animation: preloader-word 0.4s 0.1s var(--ease-out-expo) both; }
+@keyframes preloader-truck { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes preloader-word { from { opacity: 0; transform: translateX(-160px); } }
 @media (prefers-reduced-motion: reduce) { .preloader { display: none; } }
